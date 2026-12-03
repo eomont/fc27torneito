@@ -28,11 +28,15 @@ const PLANTILLAS_FC27 = {
 // Función para normalizar nombres y evitar errores de mayúsculas/minúsculas o acentos
 const normalizarNombre = (nombre) => nombre?.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-// Función para buscar la plantilla de un equipo ignorando mayúsculas/minúsculas y nombres cortos
+// Función para buscar la plantilla de un equipo ignorando mayúsculas/minúsculas, acentos y abreviaturas
 const obtenerPlantilla = (equipoBuscado) => {
   if (!equipoBuscado) return ['Plantilla no registrada'];
   const equipoNormalizado = normalizarNombre(equipoBuscado);
-  
+
+  if (equipoNormalizado.includes('san luis')) {
+    return PLANTILLAS_FC27["Atlético de San Luis"];
+  }
+
   for (const [nombreEquipo, jugadores] of Object.entries(PLANTILLAS_FC27)) {
     const nombreNormalizado = normalizarNombre(nombreEquipo);
     if (

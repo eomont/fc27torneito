@@ -50,6 +50,27 @@ const obtenerPlantilla = (equipoBuscado) => {
   return ['Plantilla no registrada'];
 };
 
+// Función compartida para ordenar partidos por jornada (Jornada 1 -> Jornada 17 -> Liguilla)
+const getPesoJornada = (jornadaStr) => {
+  if (!jornadaStr) return 0;
+  if (jornadaStr.includes('Jornada')) {
+    return parseInt(jornadaStr.replace(/\D/g, '')) || 0;
+  }
+  if (jornadaStr === 'Cuartos de Final') return 100;
+  if (jornadaStr === 'Semifinal') return 101;
+  if (jornadaStr === 'Final') return 102;
+  return 99;
+};
+
+const ordenarPorJornada = (lista) => {
+  return [...lista].sort((a, b) => {
+    const pesoA = getPesoJornada(a.jornada);
+    const pesoB = getPesoJornada(b.jornada);
+    if (pesoA !== pesoB) return pesoA - pesoB;
+    return new Date(a.fecha || 0) - new Date(b.fecha || 0);
+  });
+};
+
 // CONFIGURACIÓN DE FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyDCfSq7cmCSWMOtlyKq23WOxf6E-7NNU0o",
@@ -133,7 +154,7 @@ function VistaTablas({ partidos, jugadores }) {
         misPartidos.push(p);
       }
     });
-    return { ...j, pts, pj, gf, gc, pg, pe, pp, dif: gf - gc, misPartidos };
+    return { ...j, pts, pj, gf, gc, pg, pe, pp, dif: gf - gc, misPartidos: ordenarPorJornada(misPartidos) };
   }).sort((a, b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
 
   const toggleFila = (id) => {
@@ -251,7 +272,7 @@ function VistaTablas({ partidos, jugadores }) {
                               }
 
                               return (
-                                <div key={idx} className={`p-3 rounded-xl border shadow-sm ${bgClass}`}>
+                                <div key={p.id || idx} className={`p-3 rounded-xl border shadow-sm ${bgClass}`}>
                                   <div className="flex justify-between items-center mb-2">
                                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{p.jornada || 'Partido'}</span>
                                     <span className="text-[10px] font-black uppercase flex items-center gap-1">{icon} {resultadoTexto}</span>
@@ -376,28 +397,7 @@ function VistaGoleadores({ partidos, jugadores }) {
 }
 
 function VistaResultados({ partidos, jugadores }) {
-  // Función para obtener el valor numérico de la jornada para ordenar
-  const getPesoJornada = (jornadaStr) => {
-    if (!jornadaStr) return 0;
-    if (jornadaStr.includes('Jornada')) {
-      return parseInt(jornadaStr.replace(/\D/g, '')) || 0;
-    }
-    if (jornadaStr === 'Cuartos de Final') return 100;
-    if (jornadaStr === 'Semifinal') return 101;
-    if (jornadaStr === 'Final') return 102;
-    return 99;
-  };
-
-  // Ordenamos ascendente por jornada (Jornada 1 -> Jornada 17 -> Finales)
-  const partidosOrdenados = [...partidos].sort((a, b) => {
-    const pesoA = getPesoJornada(a.jornada);
-    const pesoB = getPesoJornada(b.jornada);
-    
-    if (pesoA !== pesoB) {
-      return pesoA - pesoB; 
-    }
-    return new Date(a.fecha || 0) - new Date(b.fecha || 0);
-  });
+  const partidosOrdenados = ordenarPorJornada(partidos);
 
   return (
     <div className="space-y-4">

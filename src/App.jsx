@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import html2canvas from 'html2canvas';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, deleteDoc, doc, setDoc, onSnapshot } from 'firebase/firestore';
 
 // BASE DE DATOS DE JUGADORES FC 27 - LIGA MX
 const PLANTILLAS_LIGAMX = {
@@ -90,7 +90,6 @@ const BOMBO_MEDIOS = [
 ];
 
 // GENERADOR DETERMINÍSTICO DEL CALENDARIO CHAMPIONS (19 JORNADAS TODOS CONTRA TODOS)
-// Jornadas 1-9: Fuertes vs Fuertes y Medios vs Medios | Jornadas 10-19: Cruces entre bombos
 const generarCalendarioChampions = () => {
   const jornadas = [];
   const roundRobin = (lista) => {
@@ -117,11 +116,7 @@ const generarCalendarioChampions = () => {
     jornadas.push({
       numero: j + 1,
       etiqueta: `Jornada ${j + 1}`,
-      fase: "Cruces Parejos (Por Nivel)",
-      partidos: [
-        ...rondasA[j].map(p => ({ ...p, grupo: "Nivel A" })),
-        ...rondasB[j].map(p => ({ ...p, grupo: "Nivel B" }))
-      ]
+      partidos: [...rondasA[j], ...rondasB[j]]
     });
   }
 
@@ -132,12 +127,11 @@ const generarCalendarioChampions = () => {
       const eqB = BOMBO_MEDIOS[(i + k) % 10];
       const local = (i + k) % 2 === 0 ? eqA : eqB;
       const visitante = (i + k) % 2 === 0 ? eqB : eqA;
-      partidosInter.push({ local, visitante, grupo: "Cruce Directo" });
+      partidosInter.push({ local, visitante });
     }
     jornadas.push({
       numero: 10 + k,
       etiqueta: `Jornada ${10 + k}`,
-      fase: "Cruces Mixtos",
       partidos: partidosInter
     });
   }
@@ -220,6 +214,7 @@ export default function App() {
   const [jugadoresMX, setJugadoresMX] = useState([]);
   const [partidosCL, setPartidosCL] = useState([]);
   const [jugadoresCL, setJugadoresCL] = useState([]);
+  const [jornadasLiberadas, setJornadasLiberadas] = useState([1]);
   const [resultadoReciente, setResultadoReciente] = useState(null);
 
   useEffect(() => {
@@ -227,7 +222,12 @@ export default function App() {
     const u2 = onSnapshot(collection(db, 'jugadores'), (s) => setJugadoresMX(s.docs.map(d => ({ id: d.id, ...d.data() }))));
     const u3 = onSnapshot(collection(db, 'partidos_champions'), (s) => setPartidosCL(s.docs.map(d => ({ id: d.id, ...d.data() }))));
     const u4 = onSnapshot(collection(db, 'jugadores_champions'), (s) => setJugadoresCL(s.docs.map(d => ({ id: d.id, ...d.data() }))));
-    return () => { u1(); u2(); u3(); u4(); };
+    const u5 = onSnapshot(doc(db, 'config', 'champions'), (d) => {
+      if (d.exists() && Array.isArray(d.data().jornadasLiberadas)) {
+        setJornadasLiberadas(d.data().jornadasLiberadas);
+      }
+    });
+    return () => { u1(); u2(); u3(); u4(); u5(); };
   }, []);
 
   const cambiarTorneo = (nuevoTorneo) => {
@@ -247,7 +247,6 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-12">
       <header className={`${esCL ? 'bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-950' : 'bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900'} text-white shadow-lg pb-6 pt-6 px-4 rounded-b-[2.5rem] mb-8 transition-colors duration-500`}>
         <div className="max-w-4xl mx-auto text-center">
-          {/* SELECTOR DE TORNEO */}
           <div className="inline-flex bg-black/30 p-1 rounded-full border border-white/15 mb-4">
             <button
               onClick={() => cambiarTorneo('ligamx')}
@@ -290,12 +289,12 @@ export default function App() {
       <main className="max-w-4xl mx-auto px-2 md:px-4">
         {vista === 'tabla' && <VistaTablas partidos={partidos} jugadores={jugadores} torneo={torneo} />}
         {vista === 'liguilla' && !esCL && <VistaLiguilla partidos={partidosMX} jugadores={jugadoresMX} />}
-        {vista === 'calendario' && esCL && <VistaCalendarioChampions partidos={partidosCL} jugadores={jugadoresCL} />}
+        {vista === 'calendario' && esCL && <VistaCalendarioChampions partidos={partidosCL} jugadores={jugadoresCL} jornadasLiberadas={jornadasLiberadas} />}
         {vista === 'goleadores' && <VistaGoleadores partidos={partidos} jugadores={jugadores} />}
         {vista === 'resultados' && <VistaResultados partidos={partidos} jugadores={jugadores} />}
         {vista === 'reportar' && <VistaReportar jugadores={jugadores} torneo={torneo} colPartidos={colPartidos} setVista={setVista} setResultadoReciente={setResultadoReciente} />}
         {vista === 'tarjeta' && <TarjetaResultado resultado={resultadoReciente} jugadores={jugadores} torneo={torneo} setVista={setVista} />}
-        {vista === 'admin' && <VistaAdmin partidos={partidos} jugadores={jugadores} jugadoresMX={jugadoresMX} torneo={torneo} colPartidos={colPartidos} colJugadores={colJugadores} db={db} />}
+        {vista === 'admin' && <VistaAdmin partidos={partidos} jugadores={jugadores} jugadoresMX={jugadoresMX} torneo={torneo} colPartidos={colPartidos} colJugadores={colJugadores} jornadasLiberadas={jornadasLiberadas} db={db} />}
       </main>
     </div>
   );
@@ -303,8 +302,6 @@ export default function App() {
 
 function VistaTablas({ partidos, jugadores, torneo }) {
   const [expandido, setExpandido] = useState(null);
-  
-  // Para la tabla general solo contamos partidos de fase regular (Jornada 1..19)
   const partidosFaseRegular = partidos.filter(p => !p.jornada || p.jornada.includes('Jornada'));
 
   const tabla = jugadores.map(j => {
@@ -437,7 +434,6 @@ function VistaTablas({ partidos, jugadores, torneo }) {
   );
 }
 
-// NUEVA VISTA: LIGUILLA LIGA MX (PARTIDO ÚNICO - 8 MINUTOS)
 function VistaLiguilla({ partidos, jugadores }) {
   const [rondaActiva, setRondaActiva] = useState('Octavos de Final');
 
@@ -576,24 +572,40 @@ function VistaLiguilla({ partidos, jugadores }) {
   );
 }
 
-// NUEVA VISTA: CALENDARIO CHAMPIONS (19 JORNADAS BALANCEADAS)
-function VistaCalendarioChampions({ partidos, jugadores }) {
-  const [jornadaSel, setJornadaSel] = useState(1);
-  const jornadaActual = CALENDARIO_CHAMPIONS.find(j => j.numero === jornadaSel) || CALENDARIO_CHAMPIONS[0];
+// CALENDARIO CHAMPIONS (SOLO MUESTRA JORNADAS LIBERADAS POR EL ADMIN, SIN PISTAS DE NIVELES)
+function VistaCalendarioChampions({ partidos, jugadores, jornadasLiberadas }) {
+  const jornadasVisibles = CALENDARIO_CHAMPIONS.filter(j => jornadasLiberadas.includes(j.numero));
+  const [jornadaSel, setJornadaSel] = useState(() => jornadasVisibles[jornadasVisibles.length - 1]?.numero || 1);
 
-  // Si en Firebase ya se asignó equipo a un mánager (ej. Félix), mostramos su equipo real
+  useEffect(() => {
+    if (jornadasVisibles.length > 0 && !jornadasLiberadas.includes(jornadaSel)) {
+      setJornadaSel(jornadasVisibles[jornadasVisibles.length - 1].numero);
+    }
+  }, [jornadasLiberadas, jornadaSel, jornadasVisibles]);
+
   const resolverEquipo = (item) => {
     const reg = jugadores.find(j => normalizarNombre(j.nombre) === normalizarNombre(item.manager));
     return reg ? reg.equipo : item.equipo;
   };
 
+  if (jornadasVisibles.length === 0) {
+    return (
+      <div className="bg-white rounded-2xl shadow-md border border-slate-100 p-8 text-center">
+        <div className="text-4xl mb-3">🔒</div>
+        <h2 className="text-lg font-black text-slate-800 mb-1">Calendario Bloqueado</h2>
+        <p className="text-sm text-slate-500">El administrador aún no ha liberado la siguiente jornada. ¡Mantente atento!</p>
+      </div>
+    );
+  }
+
+  const jornadaActual = jornadasVisibles.find(j => j.numero === jornadaSel) || jornadasVisibles[0];
+
   return (
     <div className="space-y-4">
       <div className="bg-white rounded-2xl shadow-md border border-slate-100 p-4 text-center">
-        <h2 className="text-lg font-black text-slate-800 mb-1">🗓️ Calendario Champions League</h2>
-        <p className="text-xs text-slate-500 mb-4">Jornadas 1–9: Cruces parejos por nivel • Jornadas 10–19: Cruces mixtos</p>
-        <div className="flex gap-1.5 overflow-x-auto pb-2">
-          {CALENDARIO_CHAMPIONS.map(j => (
+        <h2 className="text-lg font-black text-slate-800 mb-3">🗓️ Calendario Champions League</h2>
+        <div className="flex gap-1.5 overflow-x-auto pb-2 justify-start sm:justify-center">
+          {jornadasVisibles.map(j => (
             <button
               key={j.numero}
               onClick={() => setJornadaSel(j.numero)}
@@ -607,7 +619,6 @@ function VistaCalendarioChampions({ partidos, jugadores }) {
 
       <div className="bg-indigo-50 border border-indigo-100 rounded-xl px-4 py-2.5 flex justify-between items-center text-xs font-bold text-indigo-800">
         <span>{jornadaActual.etiqueta}</span>
-        <span className="bg-white px-2.5 py-0.5 rounded-full text-[10px] border border-indigo-200">{jornadaActual.fase}</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -624,7 +635,7 @@ function VistaCalendarioChampions({ partidos, jugadores }) {
           return (
             <div key={idx} className={`bg-white rounded-xl border p-3.5 shadow-sm ${jugado ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200'}`}>
               <div className="flex justify-between items-center mb-2 text-[10px] font-bold text-slate-400 uppercase">
-                <span>{m.grupo}</span>
+                <span>Partido {idx + 1}</span>
                 <span>{jugado ? '✅ Jugado' : '⏳ Pendiente'}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
@@ -644,6 +655,12 @@ function VistaCalendarioChampions({ partidos, jugadores }) {
           );
         })}
       </div>
+
+      {jornadasVisibles.length < 19 && (
+        <div className="text-center text-xs text-slate-400 font-medium pt-2">
+          🔒 Las siguientes jornadas permanecen ocultas hasta que el Admin las libere.
+        </div>
+      )}
     </div>
   );
 }
@@ -1022,9 +1039,9 @@ function TarjetaResultado({ resultado, jugadores, torneo, setVista }) {
   );
 }
 
-function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, colJugadores, db }) {
+function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, colJugadores, jornadasLiberadas, db }) {
   const [pass, setPass] = useState('');
-  const [modoRegistro, setModoRegistro] = useState('existente'); // 'existente' | 'nuevo'
+  const [modoRegistro, setModoRegistro] = useState('existente');
   const [nombre, setNombre] = useState('');
   const [equipo, setEquipo] = useState('');
   
@@ -1041,6 +1058,13 @@ function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, col
 
   const esCL = torneo === 'champions';
   const equiposDisponibles = Object.keys(esCL ? PLANTILLAS_CHAMPIONS : PLANTILLAS_LIGAMX);
+
+  const toggleJornada = async (num) => {
+    const nuevas = jornadasLiberadas.includes(num)
+      ? jornadasLiberadas.filter(j => j !== num)
+      : [...jornadasLiberadas, num].sort((a, b) => a - b);
+    await setDoc(doc(db, 'config', 'champions'), { jornadasLiberadas: nuevas }, { merge: true });
+  };
 
   const agregarJugador = async (e) => {
     e.preventDefault();
@@ -1065,6 +1089,41 @@ function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, col
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      {/* PANEL DE CONTROL DE JORNADAS (SOLO CHAMPIONS) */}
+      {esCL && (
+        <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-indigo-100">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-2xl">🔓</span>
+            <h2 className="text-xl font-bold text-slate-800">Liberar Jornadas (Calendario)</h2>
+          </div>
+          <p className="text-xs text-slate-500 mb-2">
+            Toca una jornada para hacerla visible u ocultarla a los jugadores. En índigo = Visible; en gris = Oculta.
+          </p>
+          <div className="bg-indigo-50 border border-indigo-100 text-indigo-800 text-[11px] font-semibold px-3 py-2 rounded-xl mb-5">
+            📌 Referencia interna: Jornadas 1–9: Cruces parejos por nivel • Jornadas 10–19: Cruces mixtos
+          </div>
+          <div className="grid grid-cols-5 sm:grid-cols-7 gap-2">
+            {Array.from({ length: 19 }, (_, i) => i + 1).map(num => {
+              const activa = jornadasLiberadas.includes(num);
+              return (
+                <button
+                  key={num}
+                  type="button"
+                  onClick={() => toggleJornada(num)}
+                  className={`py-2.5 rounded-xl text-xs font-black transition-all border ${
+                    activa
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {activa ? '🔓' : '🔒'} J{num}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-100">
         <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
           <span className="text-2xl">⚙️</span>

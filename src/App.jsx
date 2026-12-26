@@ -3,8 +3,8 @@ import html2canvas from 'html2canvas';
 import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
 
-// BASE DE DATOS DE JUGADORES FC 27 - LIGA MX (Temporada 26/27)
-const PLANTILLAS_FC27 = {
+// BASE DE DATOS DE JUGADORES FC 27 - LIGA MX
+const PLANTILLAS_LIGAMX = {
   "América": ["Luis Malagón", "Fernando Tapia", "Rodolfo Cota", "César Lugo", "Santiago Múñoz", "Santiago Ramos", "Israel Reyes", "Ramón Juárez", "Miguel Vázquez", "Franco Rossano", "Cristian Borja", "Dagoberto Espinoza", "Kevin Álvarez", "Emilio Lara", "Alan Cervantes", "Ricardo Cariño", "Ivan de la Cruz", "Erick Sánchez", "Carlos Álvarez", "Richard Sánchez", "Diego Valdés", "Brian Rodríguez", "Óscar Perea", "Javairo Dilrosun", "Zinedine González", "Alejandro Zendejas", "Henry Martín", "Miguel Borja"],
   "Cruz Azul": ["Kevin Mier", "Andrés Gudiño", "Ricardo Rodríguez", "Emmanuel Ochoa", "Willer Ditta", "Jesús Orozco Chiquete", "Alán Montes", "Gonzalo Piovi", "Raymundo Rubio", "Omar Campos", "Ralph Orquin", "Alan Mozo", "Erik Lira", "Amaury García", "Cristian Jiménez", "Jeremy Márquez", "Carlos Rodríguez", "Agustín Palavecino", "José Paradela", "Luka Romero", "Andrés Montaño", "Fernando Sámano", "Carlos Rotondi", "Amaury Morales", "Rogelio González", "Nicolás Ibáñez", "Christian Ebere", "Gabriel Fernández", "Jean Cabral", "Mateo Levy", "Bryan Gamboa"],
   "Chivas": ["Raúl Rangel", "Óscar Whalley", "Sebastián Liceaga", "Diego Campillo", "José Castillo", "Daniel Aguirre", "Luis Gabriel Rey", "Miguel Tapias", "Bryan González", "Richard Ledezma", "Miguel Gómez", "Omar Govea", "Fernando González", "Luis Romo", "Santiago Sandoval", "Efraín Álvarez", "Brian Gutiérrez", "Jordan Carrillo", "Kevin Castañeda", "Jonathan Pérez", "Roberto Alvarado", "Hugo Camberos", "Ricardo Marín", "Ángel Sepúlveda", "Hormigol"],
@@ -25,41 +25,170 @@ const PLANTILLAS_FC27 = {
   "Santos Laguna": ["Carlos Acevedo", "Héctor Holguín", "Bruno Amione", "Franco Pardo", "Efraín Orona", "Felipe Sánchez", "Geovanni Pérez", "Emmanuel Echeverría", "Kevin Picón", "Mauricio Cuevas", "José Abella", "Aldo López", "Salvador Mariscal", "Javier Güémez", "Pedro Aquino", "Facundo Cáseres", "Nelson Cedillo", "Ezequiel Bullaude", "Fran Villalba", "Luis Gómez", "Joshua Mancha", "Kevin Palacios", "Diego González", "Ramiro Sordo", "Diego Medina", "Lucas Di Yorio", "Eduardo Aguirre", "Esteban Lozano", "Tahiel Jiménez"]
 };
 
-// Función para normalizar nombres y evitar errores de mayúsculas/minúsculas o acentos
-const normalizarNombre = (nombre) => nombre?.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// BASE DE DATOS DE JUGADORES FC 27 - CHAMPIONS LEAGUE
+const PLANTILLAS_CHAMPIONS = {
+  "Real Madrid": ["Thibaut Courtois", "Andriy Lunin", "Dani Carvajal", "Trent Alexander-Arnold", "Éder Militão", "Antonio Rüdiger", "Raúl Asencio", "Dean Huijsen", "Ferland Mendy", "Fran García", "Federico Valverde", "Aurélien Tchouaméni", "Eduardo Camavinga", "Jude Bellingham", "Arda Güler", "Brahim Díaz", "Dani Ceballos", "Vinícius Júnior", "Kylian Mbappé", "Rodrygo", "Endrick"],
+  "Barcelona": ["Marc-André ter Stegen", "Wojciech Szczęsny", "Joan García", "Jules Koundé", "Pau Cubarsí", "Ronald Araújo", "Alejandro Balde", "Iñigo Martínez", "Eric García", "Pedri", "Gavi", "Frenkie de Jong", "Dani Olmo", "Fermín López", "Marc Casadó", "Lamine Yamal", "Raphinha", "Robert Lewandowski", "Ferran Torres", "Marcus Rashford"],
+  "PSG": ["Gianluigi Donnarumma", "Lucas Chevalier", "Achraf Hakimi", "Marquinhos", "Willian Pacho", "Nuno Mendes", "Lucas Beraldo", "Vitinha", "João Neves", "Fabián Ruiz", "Warren Zaïre-Emery", "Lee Kang-in", "Ousmane Dembélé", "Khvicha Kvaratskhelia", "Bradley Barcola", "Désiré Doué", "Gonçalo Ramos"],
+  "Bayern Múnich": ["Manuel Neuer", "Jonas Urbig", "Joshua Kimmich", "Dayot Upamecano", "Jonathan Tah", "Kim Min-jae", "Alphonso Davies", "Konrad Laimer", "Aleksandar Pavlović", "Leon Goretzka", "Jamal Musiala", "Michael Olise", "Luis Díaz", "Serge Gnabry", "Harry Kane", "Lennart Karl"],
+  "Manchester City": ["Ederson", "James Trafford", "Rúben Dias", "Joško Gvardiol", "John Stones", "Abdukodir Khusanov", "Rayan Aït-Nouri", "Rico Lewis", "Rodri", "Tijjani Reijnders", "Phil Foden", "Rayan Cherki", "Bernardo Silva", "Nico González", "Erling Haaland", "Omar Marmoush", "Jérémy Doku", "Savinho"],
+  "Arsenal": ["David Raya", "Kepa Arrizabalaga", "William Saliba", "Gabriel Magalhães", "Jurriën Timber", "Ben White", "Riccardo Calafiori", "Myles Lewis-Skelly", "Declan Rice", "Martín Zubimendi", "Martin Ødegaard", "Mikel Merino", "Eberechi Eze", "Bukayo Saka", "Gabriel Martinelli", "Viktor Gyökeres", "Kai Havertz", "Leandro Trossard", "Noni Madueke"],
+  "Liverpool": ["Alisson Becker", "Giorgi Mamardashvili", "Virgil van Dijk", "Ibrahima Konaté", "Jeremie Frimpong", "Milos Kerkez", "Andrew Robertson", "Conor Bradley", "Alexis Mac Allister", "Ryan Gravenberch", "Dominik Szoboszlai", "Florian Wirtz", "Curtis Jones", "Mohamed Salah", "Cody Gakpo", "Alexander Isak", "Hugo Ekitike", "Federico Chiesa"],
+  "Inter de Milán": ["Yann Sommer", "Josep Martínez", "Alessandro Bastoni", "Benjamin Pavard", "Francesco Acerbi", "Yann Bisseck", "Denzel Dumfries", "Federico Dimarco", "Nicolò Barella", "Hakan Çalhanoğlu", "Henrikh Mkhitaryan", "Davide Frattesi", "Piotr Zieliński", "Lautaro Martínez", "Marcus Thuram", "Ange-Yoan Bonny"],
+  "Atlético de Madrid": ["Jan Oblak", "Juan Musso", "José María Giménez", "Robin Le Normand", "Clément Lenglet", "Marcos Llorente", "Nahuel Molina", "Álex Baena", "Pablo Barrios", "Conor Gallagher", "Koke", "Johnny Cardoso", "Giuliano Simeone", "Julián Álvarez", "Antoine Griezmann", "Alexander Sørloth", "Thiago Almada"],
+  "Chelsea": ["Robert Sánchez", "Filip Jörgensen", "Reece James", "Levi Colwill", "Wesley Fofana", "Marc Cucurella", "Malo Gusto", "Moisés Caicedo", "Enzo Fernández", "Roméo Lavia", "Cole Palmer", "Pedro Neto", "Estêvão", "Jamie Gittens", "João Pedro", "Liam Delap", "Nicolas Jackson"],
+  "Juventus": ["Michele Di Gregorio", "Mattia Perin", "Bremer", "Federico Gatti", "Pierre Kalulu", "Andrea Cambiaso", "Manuel Locatelli", "Khéphren Thuram", "Teun Koopmeiners", "Weston McKennie", "Kenan Yıldız", "Francisco Conceição", "Jonathan David", "Dušan Vlahović", "Nico González"],
+  "Borussia Dortmund": ["Gregor Kobel", "Nico Schlotterbeck", "Waldemar Anton", "Niklas Süle", "Julian Ryerson", "Yan Couto", "Felix Nmecha", "Pascal Groß", "Jobe Bellingham", "Marcel Sabitzer", "Julian Brandt", "Karim Adeyemi", "Serhou Guirassy", "Maximilian Beier"],
+  "Manchester United": ["André Onana", "Altay Bayındır", "Matthijs de Ligt", "Lisandro Martínez", "Leny Yoro", "Noussair Mazraoui", "Diogo Dalot", "Patrick Dorgu", "Bruno Fernandes", "Kobbie Mainoo", "Manuel Ugarte", "Casemiro", "Amad Diallo", "Matheus Cunha", "Bryan Mbeumo", "Benjamin Šeško", "Joshua Zirkzee"],
+  "Tottenham": ["Guglielmo Vicario", "Cristian Romero", "Micky van de Ven", "Pedro Porro", "Destiny Udogie", "Rodrigo Bentancur", "Pape Matar Sarr", "Lucas Bergvall", "James Maddison", "Dejan Kulusevski", "Mohammed Kudus", "Brennan Johnson", "Dominic Solanke", "Richarlison", "Mathys Tel"],
+  "Napoli": ["Alex Meret", "Vanja Milinković-Savić", "Alessandro Buongiorno", "Amir Rrahmani", "Giovanni Di Lorenzo", "Mathías Olivera", "Stanislav Lobotka", "Scott McTominay", "André-Frank Zambo Anguissa", "Kevin De Bruyne", "Matteo Politano", "David Neres", "Noa Lang", "Romelu Lukaku", "Lorenzo Lucca"],
+  "Aston Villa": ["Emiliano Martínez", "Ezri Konsa", "Pau Torres", "Matty Cash", "Lucas Digne", "Ian Maatsen", "Amadou Onana", "Youri Tielemans", "Boubacar Kamara", "John McGinn", "Morgan Rogers", "Leon Bailey", "Ollie Watkins", "Donyell Malen"],
+  "Real Betis": ["Álvaro Valles", "Adrián", "Marc Bartra", "Diego Llorente", "Natan", "Héctor Bellerín", "Romain Perraud", "Marc Roca", "Pablo Fornals", "Giovani Lo Celso", "Isco", "Antony", "Abde Ezzalzouli", "Cucho Hernández", "Cédric Bakambu"],
+  "Galatasaray": ["Fernando Muslera", "Günay Güvenç", "Davinson Sánchez", "Abdülkerim Bardakcı", "Kaan Ayhan", "Ismail Jakobs", "Lucas Torreira", "Gabriel Sara", "Mario Lemina", "İlkay Gündoğan", "Leroy Sané", "Barış Alper Yılmaz", "Yunus Akgün", "Victor Osimhen", "Mauro Icardi"],
+  "Al-Nassr": ["Bento", "Mohamed Simakan", "Aymeric Laporte", "Iñigo Martínez", "Sultan Al-Ghannam", "Nawaf Boushal", "Marcelo Brozović", "Otávio", "Abdullah Al-Khaibari", "Sadio Mané", "Kingsley Coman", "João Félix", "Cristiano Ronaldo", "Jhon Durán"],
+  "AC Milan": ["Mike Maignan", "Fikayo Tomori", "Strahinja Pavlović", "Matteo Gabbia", "Tijjani Reijnders", "Youssouf Fofana", "Luka Modrić", "Christian Pulisic", "Rafael Leão", "Santiago Giménez"],
+  "Bayer Leverkusen": ["Mark Flekken", "Edmond Tapsoba", "Piero Hincapié", "Alejandro Grimaldo", "Exequiel Palacios", "Robert Andrich", "Aleix García", "Malik Tillman", "Patrik Schick", "Victor Boniface"]
+};
 
-// Función para buscar la plantilla de un equipo ignorando mayúsculas/minúsculas, acentos y abreviaturas
-const obtenerPlantilla = (equipoBuscado) => {
-  if (!equipoBuscado) return ['Plantilla no registrada'];
-  const equipoNormalizado = normalizarNombre(equipoBuscado);
+// LLAVES OFICIALES LIGUILLA LIGA MX (PARTIDO ÚNICO - 8 MINUTOS)
+const LLAVES_OCTAVOS_MX = [
+  { id: 'O1', lado: 'Izquierdo', equipoA: 'Monterrey', equipoB: 'Santos' },
+  { id: 'O2', lado: 'Izquierdo', equipoA: 'Chivas', equipoB: 'Necaxa' },
+  { id: 'O3', lado: 'Izquierdo', equipoA: 'Pachuca', equipoB: 'Cruz Azul' },
+  { id: 'O4', lado: 'Izquierdo', equipoA: 'Toluca', equipoB: 'Atlas' },
+  { id: 'O5', lado: 'Derecho', equipoA: 'Juárez', equipoB: 'Atl. San Luis' },
+  { id: 'O6', lado: 'Derecho', equipoA: 'Atlante', equipoB: 'Pumas' },
+  { id: 'O7', lado: 'Derecho', equipoA: 'Puebla', equipoB: 'América' },
+  { id: 'O8', lado: 'Derecho', equipoA: 'Tigres', equipoB: 'Tijuana' }
+];
 
-  if (equipoNormalizado.includes('san luis')) {
-    return PLANTILLAS_FC27["Atlético de San Luis"];
+// BOMBOS CHAMPIONS (10 FUERTES vs 10 MEDIOS/DÉBILES PARA JORNADAS 1-9 PAREJAS)
+const BOMBO_FUERTES = [
+  { manager: "César", equipo: "Real Madrid" },
+  { manager: "Migue", equipo: "Barcelona" },
+  { manager: "Martín", equipo: "PSG" },
+  { manager: "Huamas", equipo: "Bayern Múnich" },
+  { manager: "Jorge", equipo: "Manchester City" },
+  { manager: "José Luis", equipo: "Arsenal" },
+  { manager: "Carlos", equipo: "Liverpool" },
+  { manager: "Adrián", equipo: "Inter de Milán" },
+  { manager: "Emanuel", equipo: "Atlético de Madrid" },
+  { manager: "Alex", equipo: "Chelsea" }
+];
+
+const BOMBO_MEDIOS = [
+  { manager: "Iván García", equipo: "Juventus" },
+  { manager: "Tata", equipo: "Borussia Dortmund" },
+  { manager: "Alejandro", equipo: "Manchester United" },
+  { manager: "Yeyyo", equipo: "Tottenham" },
+  { manager: "Ernesto", equipo: "Napoli" },
+  { manager: "Dylan", equipo: "Aston Villa" },
+  { manager: "Joseph", equipo: "Real Betis" },
+  { manager: "Hugo", equipo: "Galatasaray" },
+  { manager: "Edgar", equipo: "Al-Nassr" },
+  { manager: "Félix", equipo: "Por definir" }
+];
+
+// GENERADOR DETERMINÍSTICO DEL CALENDARIO CHAMPIONS (19 JORNADAS TODOS CONTRA TODOS)
+// Jornadas 1-9: Fuertes vs Fuertes y Medios vs Medios | Jornadas 10-19: Cruces entre bombos
+const generarCalendarioChampions = () => {
+  const jornadas = [];
+  const roundRobin = (lista) => {
+    const n = lista.length;
+    const arr = [...lista];
+    const rondas = [];
+    for (let r = 0; r < n - 1; r++) {
+      const partidosRonda = [];
+      for (let i = 0; i < n / 2; i++) {
+        const local = r % 2 === 0 ? arr[i] : arr[n - 1 - i];
+        const visitante = r % 2 === 0 ? arr[n - 1 - i] : arr[i];
+        partidosRonda.push({ local, visitante });
+      }
+      rondas.push(partidosRonda);
+      arr.splice(1, 0, arr.pop());
+    }
+    return rondas;
+  };
+
+  const rondasA = roundRobin(BOMBO_FUERTES);
+  const rondasB = roundRobin(BOMBO_MEDIOS);
+
+  for (let j = 0; j < 9; j++) {
+    jornadas.push({
+      numero: j + 1,
+      etiqueta: `Jornada ${j + 1}`,
+      fase: "Cruces Parejos (Por Nivel)",
+      partidos: [
+        ...rondasA[j].map(p => ({ ...p, grupo: "Nivel A" })),
+        ...rondasB[j].map(p => ({ ...p, grupo: "Nivel B" }))
+      ]
+    });
   }
 
-  for (const [nombreEquipo, jugadores] of Object.entries(PLANTILLAS_FC27)) {
-    const nombreNormalizado = normalizarNombre(nombreEquipo);
-    if (
-      nombreNormalizado === equipoNormalizado ||
-      nombreNormalizado.includes(equipoNormalizado) ||
-      equipoNormalizado.includes(nombreNormalizado)
-    ) {
+  for (let k = 0; k < 10; k++) {
+    const partidosInter = [];
+    for (let i = 0; i < 10; i++) {
+      const eqA = BOMBO_FUERTES[i];
+      const eqB = BOMBO_MEDIOS[(i + k) % 10];
+      const local = (i + k) % 2 === 0 ? eqA : eqB;
+      const visitante = (i + k) % 2 === 0 ? eqB : eqA;
+      partidosInter.push({ local, visitante, grupo: "Cruce Directo" });
+    }
+    jornadas.push({
+      numero: 10 + k,
+      etiqueta: `Jornada ${10 + k}`,
+      fase: "Cruces Mixtos",
+      partidos: partidosInter
+    });
+  }
+  return jornadas;
+};
+
+const CALENDARIO_CHAMPIONS = generarCalendarioChampions();
+
+// FUNCIONES AUXILIARES
+const normalizarNombre = (nombre) => nombre?.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const equiposCoinciden = (eq1, eq2) => {
+  if (!eq1 || !eq2) return false;
+  const n1 = normalizarNombre(eq1);
+  const n2 = normalizarNombre(eq2);
+  if (n1 === n2) return true;
+  if (n1.includes('san luis') && n2.includes('san luis')) return true;
+  if (n1.includes('santos') && n2.includes('santos')) return true;
+  if ((n1.includes('paris') || n1 === 'psg') && (n2.includes('paris') || n2 === 'psg')) return true;
+  if (n1.includes('man city') && n2.includes('manchester city')) return true;
+  if (n2.includes('man city') && n1.includes('manchester city')) return true;
+  if (n1.includes('man united') && n2.includes('manchester united')) return true;
+  if (n2.includes('man united') && n1.includes('manchester united')) return true;
+  if ((n1.includes('napoles') || n1.includes('napoli')) && (n2.includes('napoles') || n2.includes('napoli'))) return true;
+  if (n1.includes('inter') && n2.includes('inter')) return true;
+  if (n1.includes('al nassr') && n2.includes('al-nassr')) return true;
+  if (n2.includes('al nassr') && n1.includes('al-nassr')) return true;
+  if (n1.includes('bayern') && n2.includes('bayern')) return true;
+  if ((n1 === 'madrid' || n1 === 'real madrid') && (n2 === 'madrid' || n2 === 'real madrid')) return true;
+  return n1.includes(n2) || n2.includes(n1);
+};
+
+const obtenerPlantilla = (equipoBuscado, torneo) => {
+  if (!equipoBuscado) return ['Plantilla no registrada'];
+  const diccionario = torneo === 'champions' ? PLANTILLAS_CHAMPIONS : PLANTILLAS_LIGAMX;
+  for (const [nombreEquipo, jugadores] of Object.entries(diccionario)) {
+    if (equiposCoinciden(nombreEquipo, equipoBuscado)) {
       return jugadores;
     }
   }
   return ['Plantilla no registrada'];
 };
 
-// Función compartida para ordenar partidos por jornada (Jornada 1 -> Jornada 17 -> Liguilla)
 const getPesoJornada = (jornadaStr) => {
   if (!jornadaStr) return 0;
-  if (jornadaStr.includes('Jornada')) {
-    return parseInt(jornadaStr.replace(/\D/g, '')) || 0;
-  }
+  if (jornadaStr.includes('Jornada')) return parseInt(jornadaStr.replace(/\D/g, '')) || 0;
+  if (jornadaStr === 'Octavos de Final') return 99;
   if (jornadaStr === 'Cuartos de Final') return 100;
   if (jornadaStr === 'Semifinal') return 101;
   if (jornadaStr === 'Final') return 102;
-  return 99;
+  return 98;
 };
 
 const ordenarPorJornada = (lista) => {
@@ -85,60 +214,104 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 export default function App() {
+  const [torneo, setTorneo] = useState('ligamx'); // 'ligamx' | 'champions'
   const [vista, setVista] = useState('tabla');
-  const [partidos, setPartidos] = useState([]);
-  const [jugadores, setJugadores] = useState([]);
+  const [partidosMX, setPartidosMX] = useState([]);
+  const [jugadoresMX, setJugadoresMX] = useState([]);
+  const [partidosCL, setPartidosCL] = useState([]);
+  const [jugadoresCL, setJugadoresCL] = useState([]);
   const [resultadoReciente, setResultadoReciente] = useState(null);
 
   useEffect(() => {
-    const unsubscribePartidos = onSnapshot(collection(db, 'partidos'), (snapshot) => {
-      setPartidos(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-    });
-    const unsubscribeJugadores = onSnapshot(collection(db, 'jugadores'), (snapshot) => {
-      setJugadores(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-    });
-    return () => { unsubscribePartidos(); unsubscribeJugadores(); };
+    const u1 = onSnapshot(collection(db, 'partidos'), (s) => setPartidosMX(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+    const u2 = onSnapshot(collection(db, 'jugadores'), (s) => setJugadoresMX(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+    const u3 = onSnapshot(collection(db, 'partidos_champions'), (s) => setPartidosCL(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+    const u4 = onSnapshot(collection(db, 'jugadores_champions'), (s) => setJugadoresCL(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+    return () => { u1(); u2(); u3(); u4(); };
   }, []);
+
+  const cambiarTorneo = (nuevoTorneo) => {
+    setTorneo(nuevoTorneo);
+    if (vista === 'liguilla' || vista === 'calendario' || vista === 'tarjeta') {
+      setVista('tabla');
+    }
+  };
+
+  const esCL = torneo === 'champions';
+  const partidos = esCL ? partidosCL : partidosMX;
+  const jugadores = esCL ? jugadoresCL : jugadoresMX;
+  const colPartidos = esCL ? 'partidos_champions' : 'partidos';
+  const colJugadores = esCL ? 'jugadores_champions' : 'jugadores';
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-12">
-      <header className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 text-white shadow-lg pb-6 pt-8 px-4 rounded-b-[2.5rem] mb-8">
+      <header className={`${esCL ? 'bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-950' : 'bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900'} text-white shadow-lg pb-6 pt-6 px-4 rounded-b-[2.5rem] mb-8 transition-colors duration-500`}>
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-block bg-blue-500/20 px-4 py-1 rounded-full text-blue-200 text-xs font-bold tracking-widest mb-3 border border-blue-400/30">
-            TEMPORADA OFICIAL
+          {/* SELECTOR DE TORNEO */}
+          <div className="inline-flex bg-black/30 p-1 rounded-full border border-white/15 mb-4">
+            <button
+              onClick={() => cambiarTorneo('ligamx')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${!esCL ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:text-white'}`}
+            >
+              🇲🇽 Liga MX
+            </button>
+            <button
+              onClick={() => cambiarTorneo('champions')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${esCL ? 'bg-indigo-600 text-white shadow' : 'text-slate-300 hover:text-white'}`}
+            >
+              🇪🇺 Champions League
+            </button>
           </div>
-          <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">
-            LIGA MX <span className="text-blue-400">FC 27</span>
+
+          <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-5">
+            {esCL ? (
+              <>CHAMPIONS <span className="text-indigo-400">FC 27</span></>
+            ) : (
+              <>LIGA MX <span className="text-blue-400">FC 27</span></>
+            )}
           </h1>
+
           <nav className="flex flex-wrap justify-center gap-1.5 bg-slate-800/50 p-2 rounded-2xl mx-auto max-w-3xl backdrop-blur-sm border border-slate-700/50">
-            <button onClick={() => setVista('tabla')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all duration-300 flex-grow ${vista === 'tabla' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🏆 General</button>
-            <button onClick={() => setVista('goleadores')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all duration-300 flex-grow ${vista === 'goleadores' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>⚽ Goleadores</button>
-            <button onClick={() => setVista('resultados')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all duration-300 flex-grow ${vista === 'resultados' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>📅 Resultados</button>
-            <button onClick={() => setVista('reportar')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all duration-300 flex-grow ${vista === 'reportar' || vista === 'tarjeta' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>📝 Reportar</button>
-            <button onClick={() => setVista('admin')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all duration-300 flex-grow ${vista === 'admin' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>⚙️ Admin</button>
+            <button onClick={() => setVista('tabla')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'tabla' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🏆 General</button>
+            {!esCL && (
+              <button onClick={() => setVista('liguilla')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'liguilla' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🏅 Liguilla</button>
+            )}
+            {esCL && (
+              <button onClick={() => setVista('calendario')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'calendario' ? 'bg-indigo-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🗓️ Calendario</button>
+            )}
+            <button onClick={() => setVista('goleadores')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'goleadores' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>⚽ Goleadores</button>
+            <button onClick={() => setVista('resultados')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'resultados' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>📅 Resultados</button>
+            <button onClick={() => setVista('reportar')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'reportar' || vista === 'tarjeta' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>📝 Reportar</button>
+            <button onClick={() => setVista('admin')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'admin' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>⚙️ Admin</button>
           </nav>
         </div>
       </header>
+
       <main className="max-w-4xl mx-auto px-2 md:px-4">
-        {vista === 'tabla' && <VistaTablas partidos={partidos} jugadores={jugadores} />}
+        {vista === 'tabla' && <VistaTablas partidos={partidos} jugadores={jugadores} torneo={torneo} />}
+        {vista === 'liguilla' && !esCL && <VistaLiguilla partidos={partidosMX} jugadores={jugadoresMX} />}
+        {vista === 'calendario' && esCL && <VistaCalendarioChampions partidos={partidosCL} jugadores={jugadoresCL} />}
         {vista === 'goleadores' && <VistaGoleadores partidos={partidos} jugadores={jugadores} />}
         {vista === 'resultados' && <VistaResultados partidos={partidos} jugadores={jugadores} />}
-        {vista === 'reportar' && <VistaReportar jugadores={jugadores} setVista={setVista} setResultadoReciente={setResultadoReciente} />}
-        {vista === 'tarjeta' && <TarjetaResultado resultado={resultadoReciente} jugadores={jugadores} setVista={setVista} />}
-        {vista === 'admin' && <VistaAdmin partidos={partidos} db={db} />}
+        {vista === 'reportar' && <VistaReportar jugadores={jugadores} torneo={torneo} colPartidos={colPartidos} setVista={setVista} setResultadoReciente={setResultadoReciente} />}
+        {vista === 'tarjeta' && <TarjetaResultado resultado={resultadoReciente} jugadores={jugadores} torneo={torneo} setVista={setVista} />}
+        {vista === 'admin' && <VistaAdmin partidos={partidos} jugadores={jugadores} jugadoresMX={jugadoresMX} torneo={torneo} colPartidos={colPartidos} colJugadores={colJugadores} db={db} />}
       </main>
     </div>
   );
 }
 
-function VistaTablas({ partidos, jugadores }) {
+function VistaTablas({ partidos, jugadores, torneo }) {
   const [expandido, setExpandido] = useState(null);
   
+  // Para la tabla general solo contamos partidos de fase regular (Jornada 1..19)
+  const partidosFaseRegular = partidos.filter(p => !p.jornada || p.jornada.includes('Jornada'));
+
   const tabla = jugadores.map(j => {
     let pts = 0, pj = 0, gf = 0, gc = 0, pg = 0, pe = 0, pp = 0;
     const misPartidos = [];
     
-    partidos.forEach(p => {
+    partidosFaseRegular.forEach(p => {
       if (p.local === j.equipo) {
         pj++; gf += p.golesLocal; gc += p.golesVisitante;
         if (p.golesLocal > p.golesVisitante) { pts += 3; pg++; }
@@ -157,21 +330,22 @@ function VistaTablas({ partidos, jugadores }) {
     return { ...j, pts, pj, gf, gc, pg, pe, pp, dif: gf - gc, misPartidos: ordenarPorJornada(misPartidos) };
   }).sort((a, b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
 
-  const toggleFila = (id) => {
-    setExpandido(expandido === id ? null : id);
-  };
+  const toggleFila = (id) => setExpandido(expandido === id ? null : id);
 
   return (
     <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
       <div className="bg-slate-50 p-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 className="text-lg font-bold text-slate-800">🏆 Clasificación General</h2>
+        <h2 className="text-lg font-bold text-slate-800">
+          {torneo === 'champions' ? '🇪🇺 Tabla General Champions' : '🏆 Clasificación General'}
+        </h2>
       </div>
       <div className="w-full">
         {tabla.length === 0 ? (
-          <div className="text-center py-8 text-slate-400 text-sm">No hay equipos registrados aún.</div>
+          <div className="text-center py-8 text-slate-400 text-sm">
+            No hay equipos registrados aún en este torneo. Inscríbelos en la pestaña Admin.
+          </div>
         ) : (
           <div className="flex flex-col divide-y divide-slate-100">
-            {/* ENCABEZADOS OPTIMIZADOS PARA MÓVIL */}
             <div className="flex text-[10px] sm:text-xs font-bold text-slate-500 bg-slate-50 py-3 px-2 sm:px-4 items-center">
               <div className="w-8 text-center">POS</div>
               <div className="flex-1 pl-2">MÁNAGER / EQUIPO</div>
@@ -188,81 +362,45 @@ function VistaTablas({ partidos, jugadores }) {
               
               return (
                 <div key={fila.id} className="flex flex-col">
-                  {/* FILA PRINCIPAL (SIEMPRE VISIBLE SIN SCROLL Y ALINEADA AL CENTRO VERTICALMENTE) */}
                   <div 
                     onClick={() => toggleFila(fila.id)}
                     className={`flex items-center py-2.5 px-2 sm:px-4 cursor-pointer hover:bg-blue-50/40 transition-colors ${isFirst ? 'bg-amber-50/30' : ''} ${isLast ? 'bg-red-50/10' : ''}`}
                   >
-                    <div className={`w-8 text-center font-black ${isFirst ? 'text-amber-500 text-base' : 'text-slate-400 text-sm'}`}>
-                      {i + 1}
-                    </div>
-                    
+                    <div className={`w-8 text-center font-black ${isFirst ? 'text-amber-500 text-base' : 'text-slate-400 text-sm'}`}>{i + 1}</div>
                     <div className="flex-1 pl-2 flex flex-col justify-center min-w-0">
                       <div className="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5 truncate leading-tight">
                         {fila.nombre} {isFirst && <span>👑</span>}
                       </div>
-                      <div className="text-[10px] sm:text-xs text-slate-500 font-semibold truncate leading-tight">
-                        {fila.equipo}
-                      </div>
+                      <div className="text-[10px] sm:text-xs text-slate-500 font-semibold truncate leading-tight">{fila.equipo}</div>
                     </div>
-                    
-                    <div className="w-8 text-center text-xs sm:text-sm font-medium text-slate-600">
-                      {fila.pj}
-                    </div>
-                    
+                    <div className="w-8 text-center text-xs sm:text-sm font-medium text-slate-600">{fila.pj}</div>
                     <div className={`w-10 text-center text-xs sm:text-sm font-bold ${fila.dif > 0 ? 'text-emerald-600' : fila.dif < 0 ? 'text-rose-600' : 'text-slate-500'}`}>
                       {fila.dif > 0 ? `+${fila.dif}` : fila.dif}
                     </div>
-                    
-                    <div className="w-10 text-center font-black text-blue-600 text-base sm:text-lg">
-                      {fila.pts}
-                    </div>
-
-                    <div className="w-6 text-center text-[10px] text-slate-400">
-                      {isExpanded ? '🔽' : '▶️'}
-                    </div>
+                    <div className={`w-10 text-center font-black text-base sm:text-lg ${torneo === 'champions' ? 'text-indigo-600' : 'text-blue-600'}`}>{fila.pts}</div>
+                    <div className="w-6 text-center text-[10px] text-slate-400">{isExpanded ? '🔽' : '▶️'}</div>
                   </div>
 
-                  {/* VISTA EXPANDIDA: ESTADÍSTICAS Y RESULTADOS HACIA ABAJO */}
                   {isExpanded && (
                     <div className="bg-slate-50/80 px-2 sm:px-4 py-4 border-t border-slate-100 shadow-inner">
-                      
-                      {/* Estadísticas detalladas */}
                       <div className="flex justify-between items-center bg-white rounded-lg border border-slate-200 shadow-sm p-3 mb-4 max-w-sm mx-auto">
-                        <div className="text-center flex-1">
-                          <div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Ganados</div>
-                          <div className="font-black text-slate-700">{fila.pg}</div>
-                        </div>
+                        <div className="text-center flex-1"><div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Ganados</div><div className="font-black text-slate-700">{fila.pg}</div></div>
                         <div className="w-px h-8 bg-slate-100"></div>
-                        <div className="text-center flex-1">
-                          <div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Empatados</div>
-                          <div className="font-black text-slate-700">{fila.pe}</div>
-                        </div>
+                        <div className="text-center flex-1"><div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Empatados</div><div className="font-black text-slate-700">{fila.pe}</div></div>
                         <div className="w-px h-8 bg-slate-100"></div>
-                        <div className="text-center flex-1">
-                          <div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Perdidos</div>
-                          <div className="font-black text-slate-700">{fila.pp}</div>
-                        </div>
+                        <div className="text-center flex-1"><div className="text-[10px] text-slate-400 font-bold uppercase mb-1">Perdidos</div><div className="font-black text-slate-700">{fila.pp}</div></div>
                         <div className="w-px h-8 bg-slate-100"></div>
-                        <div className="text-center flex-1">
-                          <div className="text-[10px] text-slate-400 font-bold uppercase mb-1">GF-GC</div>
-                          <div className="font-bold text-slate-600 text-xs mt-1">{fila.gf}-{fila.gc}</div>
-                        </div>
+                        <div className="text-center flex-1"><div className="text-[10px] text-slate-400 font-bold uppercase mb-1">GF-GC</div><div className="font-bold text-slate-600 text-xs mt-1">{fila.gf}-{fila.gc}</div></div>
                       </div>
 
-                      {/* Historial de Partidos del Equipo */}
                       <div className="max-w-md mx-auto">
                         <h4 className="text-[10px] sm:text-xs font-black text-slate-400 uppercase tracking-widest mb-3 text-center border-b border-slate-200 pb-2">Historial de Resultados</h4>
-                        
                         {fila.misPartidos.length === 0 ? (
                           <p className="text-sm text-center text-slate-400 italic py-2">Aún no ha jugado partidos.</p>
                         ) : (
                           <div className="space-y-2">
                             {fila.misPartidos.map((p, idx) => {
-                              let bgClass = "bg-white border-slate-200";
-                              let icon = "⬜";
-                              let resultadoTexto = "EMPATE";
-                              
+                              let bgClass = "bg-white border-slate-200", icon = "⬜", resultadoTexto = "EMPATE";
                               if (p.local === fila.equipo) {
                                 if (p.golesLocal > p.golesVisitante) { bgClass = "bg-emerald-50 border-emerald-100"; icon = "✅"; resultadoTexto = "VICTORIA"; }
                                 else if (p.golesLocal < p.golesVisitante) { bgClass = "bg-rose-50 border-rose-100"; icon = "❌"; resultadoTexto = "DERROTA"; }
@@ -270,14 +408,12 @@ function VistaTablas({ partidos, jugadores }) {
                                 if (p.golesVisitante > p.golesLocal) { bgClass = "bg-emerald-50 border-emerald-100"; icon = "✅"; resultadoTexto = "VICTORIA"; }
                                 else if (p.golesVisitante < p.golesLocal) { bgClass = "bg-rose-50 border-rose-100"; icon = "❌"; resultadoTexto = "DERROTA"; }
                               }
-
                               return (
                                 <div key={p.id || idx} className={`p-3 rounded-xl border shadow-sm ${bgClass}`}>
                                   <div className="flex justify-between items-center mb-2">
                                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{p.jornada || 'Partido'}</span>
                                     <span className="text-[10px] font-black uppercase flex items-center gap-1">{icon} {resultadoTexto}</span>
                                   </div>
-                                  
                                   <div className="flex justify-center items-center font-bold text-xs sm:text-sm">
                                     <span className={`flex-1 text-right truncate pr-2 ${p.local === fila.equipo ? 'text-blue-700 font-black' : 'text-slate-600'}`}>{p.local}</span>
                                     <span className="bg-white px-3 py-1 rounded shadow-sm border border-slate-100 text-slate-800 font-black tracking-widest">{p.golesLocal} - {p.golesVisitante}</span>
@@ -296,6 +432,217 @@ function VistaTablas({ partidos, jugadores }) {
             })}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// NUEVA VISTA: LIGUILLA LIGA MX (PARTIDO ÚNICO - 8 MINUTOS)
+function VistaLiguilla({ partidos, jugadores }) {
+  const [rondaActiva, setRondaActiva] = useState('Octavos de Final');
+
+  const buscarPartido = (ronda, eqA, eqB) => {
+    if (!eqA || !eqB) return null;
+    return partidos.find(p =>
+      p.jornada === ronda && (
+        (equiposCoinciden(p.local, eqA) && equiposCoinciden(p.visitante, eqB)) ||
+        (equiposCoinciden(p.local, eqB) && equiposCoinciden(p.visitante, eqA))
+      )
+    );
+  };
+
+  const obtenerGanador = (ronda, eqA, eqB) => {
+    const p = buscarPartido(ronda, eqA, eqB);
+    if (!p) return null;
+    if (p.golesLocal > p.golesVisitante) return p.local;
+    if (p.golesVisitante > p.golesLocal) return p.visitante;
+    return null;
+  };
+
+  const getManager = (eq) => {
+    if (!eq) return '';
+    return jugadores.find(j => equiposCoinciden(j.equipo, eq))?.nombre || '';
+  };
+
+  const octavos = LLAVES_OCTAVOS_MX.map(l => ({
+    ...l,
+    partido: buscarPartido('Octavos de Final', l.equipoA, l.equipoB),
+    ganador: obtenerGanador('Octavos de Final', l.equipoA, l.equipoB)
+  }));
+
+  const cuartos = [
+    { id: 'C1', lado: 'Izquierdo', equipoA: octavos[0].ganador, equipoB: octavos[1].ganador, labelA: 'Ganador O1', labelB: 'Ganador O2' },
+    { id: 'C2', lado: 'Izquierdo', equipoA: octavos[2].ganador, equipoB: octavos[3].ganador, labelA: 'Ganador O3', labelB: 'Ganador O4' },
+    { id: 'C3', lado: 'Derecho', equipoA: octavos[4].ganador, equipoB: octavos[5].ganador, labelA: 'Ganador O5', labelB: 'Ganador O6' },
+    { id: 'C4', lado: 'Derecho', equipoA: octavos[6].ganador, equipoB: octavos[7].ganador, labelA: 'Ganador O7', labelB: 'Ganador O8' }
+  ].map(l => ({
+    ...l,
+    partido: buscarPartido('Cuartos de Final', l.equipoA, l.equipoB),
+    ganador: obtenerGanador('Cuartos de Final', l.equipoA, l.equipoB)
+  }));
+
+  const semis = [
+    { id: 'S1', lado: 'Izquierdo', equipoA: cuartos[0].ganador, equipoB: cuartos[1].ganador, labelA: 'Ganador C1', labelB: 'Ganador C2' },
+    { id: 'S2', lado: 'Derecho', equipoA: cuartos[2].ganador, equipoB: cuartos[3].ganador, labelA: 'Ganador C3', labelB: 'Ganador C4' }
+  ].map(l => ({
+    ...l,
+    partido: buscarPartido('Semifinal', l.equipoA, l.equipoB),
+    ganador: obtenerGanador('Semifinal', l.equipoA, l.equipoB)
+  }));
+
+  const finalMatch = {
+    id: 'F1',
+    lado: 'Gran Final',
+    equipoA: semis[0].ganador,
+    equipoB: semis[1].ganador,
+    labelA: 'Finalista 1',
+    labelB: 'Finalista 2',
+    partido: buscarPartido('Final', semis[0].ganador, semis[1].ganador),
+    ganador: obtenerGanador('Final', semis[0].ganador, semis[1].ganador)
+  };
+
+  const TarjetaLlave = ({ llave }) => {
+    const p = llave.partido;
+    const gA = p ? (equiposCoinciden(p.local, llave.equipoA) ? p.golesLocal : p.golesVisitante) : '-';
+    const gB = p ? (equiposCoinciden(p.local, llave.equipoB) ? p.golesLocal : p.golesVisitante) : '-';
+    const ganoA = llave.ganador && equiposCoinciden(llave.ganador, llave.equipoA);
+    const ganoB = llave.ganador && equiposCoinciden(llave.ganador, llave.equipoB);
+
+    return (
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-slate-50 px-3 py-1.5 border-b border-slate-100 flex justify-between items-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <span>Llave {llave.id} • {llave.lado}</span>
+          <span>{p ? '✅ Finalizado' : '⏳ Por jugar'}</span>
+        </div>
+        <div className="divide-y divide-slate-100">
+          <div className={`flex items-center justify-between px-4 py-3 ${ganoA ? 'bg-emerald-50/60' : ''}`}>
+            <div className="min-w-0 pr-2">
+              <div className={`text-sm font-black truncate ${llave.equipoA ? 'text-slate-800' : 'text-slate-400 italic'}`}>
+                {llave.equipoA || llave.labelA} {ganoA && '🏆'}
+              </div>
+              {llave.equipoA && <div className="text-[10px] text-slate-400 font-semibold">{getManager(llave.equipoA)}</div>}
+            </div>
+            <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-black text-base ${ganoA ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
+              {gA}
+            </div>
+          </div>
+          <div className={`flex items-center justify-between px-4 py-3 ${ganoB ? 'bg-emerald-50/60' : ''}`}>
+            <div className="min-w-0 pr-2">
+              <div className={`text-sm font-black truncate ${llave.equipoB ? 'text-slate-800' : 'text-slate-400 italic'}`}>
+                {llave.equipoB || llave.labelB} {ganoB && '🏆'}
+              </div>
+              {llave.equipoB && <div className="text-[10px] text-slate-400 font-semibold">{getManager(llave.equipoB)}</div>}
+            </div>
+            <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-black text-base ${ganoB ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}`}>
+              {gB}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="bg-gradient-to-r from-slate-900 to-blue-950 text-white p-5 rounded-2xl shadow-lg text-center">
+        <div className="text-[10px] font-bold tracking-widest text-blue-300 uppercase mb-1">Fase Final • Partido Único (8 min)</div>
+        <h2 className="text-2xl font-black uppercase">🏅 Liguilla Liga MX</h2>
+        {finalMatch.ganador && (
+          <div className="mt-3 inline-block bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-full text-sm shadow">
+            👑 CAMPEÓN: {finalMatch.ganador} ({getManager(finalMatch.ganador)})
+          </div>
+        )}
+      </div>
+
+      <div className="flex gap-1.5 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+        {['Octavos de Final', 'Cuartos de Final', 'Semifinal', 'Final'].map(r => (
+          <button
+            key={r}
+            onClick={() => setRondaActiva(r)}
+            className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${rondaActiva === r ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:bg-slate-100'}`}
+          >
+            {r.replace(' de Final', '')}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {rondaActiva === 'Octavos de Final' && octavos.map(l => <TarjetaLlave key={l.id} llave={l} />)}
+        {rondaActiva === 'Cuartos de Final' && cuartos.map(l => <TarjetaLlave key={l.id} llave={l} />)}
+        {rondaActiva === 'Semifinal' && semis.map(l => <TarjetaLlave key={l.id} llave={l} />)}
+        {rondaActiva === 'Final' && <div className="md:col-span-2 max-w-md mx-auto w-full"><TarjetaLlave llave={finalMatch} /></div>}
+      </div>
+    </div>
+  );
+}
+
+// NUEVA VISTA: CALENDARIO CHAMPIONS (19 JORNADAS BALANCEADAS)
+function VistaCalendarioChampions({ partidos, jugadores }) {
+  const [jornadaSel, setJornadaSel] = useState(1);
+  const jornadaActual = CALENDARIO_CHAMPIONS.find(j => j.numero === jornadaSel) || CALENDARIO_CHAMPIONS[0];
+
+  // Si en Firebase ya se asignó equipo a un mánager (ej. Félix), mostramos su equipo real
+  const resolverEquipo = (item) => {
+    const reg = jugadores.find(j => normalizarNombre(j.nombre) === normalizarNombre(item.manager));
+    return reg ? reg.equipo : item.equipo;
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="bg-white rounded-2xl shadow-md border border-slate-100 p-4 text-center">
+        <h2 className="text-lg font-black text-slate-800 mb-1">🗓️ Calendario Champions League</h2>
+        <p className="text-xs text-slate-500 mb-4">Jornadas 1–9: Cruces parejos por nivel • Jornadas 10–19: Cruces mixtos</p>
+        <div className="flex gap-1.5 overflow-x-auto pb-2">
+          {CALENDARIO_CHAMPIONS.map(j => (
+            <button
+              key={j.numero}
+              onClick={() => setJornadaSel(j.numero)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold flex-shrink-0 transition-all ${jornadaSel === j.numero ? 'bg-indigo-600 text-white shadow' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+            >
+              J{j.numero}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-indigo-50 border border-indigo-100 rounded-xl px-4 py-2.5 flex justify-between items-center text-xs font-bold text-indigo-800">
+        <span>{jornadaActual.etiqueta}</span>
+        <span className="bg-white px-2.5 py-0.5 rounded-full text-[10px] border border-indigo-200">{jornadaActual.fase}</span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {jornadaActual.partidos.map((m, idx) => {
+          const eqLocal = resolverEquipo(m.local);
+          const eqVis = resolverEquipo(m.visitante);
+          const jugado = partidos.find(p =>
+            p.jornada === jornadaActual.etiqueta && (
+              (equiposCoinciden(p.local, eqLocal) && equiposCoinciden(p.visitante, eqVis)) ||
+              (equiposCoinciden(p.local, eqVis) && equiposCoinciden(p.visitante, eqLocal))
+            )
+          );
+
+          return (
+            <div key={idx} className={`bg-white rounded-xl border p-3.5 shadow-sm ${jugado ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200'}`}>
+              <div className="flex justify-between items-center mb-2 text-[10px] font-bold text-slate-400 uppercase">
+                <span>{m.grupo}</span>
+                <span>{jugado ? '✅ Jugado' : '⏳ Pendiente'}</span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex-1 text-right min-w-0">
+                  <div className="font-black text-slate-800 text-xs sm:text-sm truncate">{eqLocal}</div>
+                  <div className="text-[10px] text-slate-400 font-semibold truncate">{m.local.manager}</div>
+                </div>
+                <div className="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-black text-xs whitespace-nowrap">
+                  {jugado ? `${jugado.golesLocal} - ${jugado.golesVisitante}` : 'VS'}
+                </div>
+                <div className="flex-1 text-left min-w-0">
+                  <div className="font-black text-slate-800 text-xs sm:text-sm truncate">{eqVis}</div>
+                  <div className="text-[10px] text-slate-400 font-semibold truncate">{m.visitante.manager}</div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -358,10 +705,7 @@ function VistaGoleadores({ partidos, jugadores }) {
 
             {tablaGoleadores.map((fila, i) => (
               <React.Fragment key={fila.id}>
-                <div 
-                  onClick={() => toggleExpandir(fila.id)}
-                  className="flex items-center py-3.5 px-2 sm:px-4 cursor-pointer hover:bg-blue-50/40 transition-colors"
-                >
+                <div onClick={() => toggleExpandir(fila.id)} className="flex items-center py-3.5 px-2 sm:px-4 cursor-pointer hover:bg-blue-50/40 transition-colors">
                   <div className="w-8 text-center font-black text-blue-500 text-sm">{i + 1}</div>
                   <div className="flex-1 pl-2 flex flex-col justify-center min-w-0">
                     <div className="font-bold text-slate-800 text-sm sm:text-base truncate">{fila.jugadorFC}</div>
@@ -370,7 +714,6 @@ function VistaGoleadores({ partidos, jugadores }) {
                   <div className="w-12 text-center font-black text-blue-600 text-base sm:text-lg">{fila.goles}</div>
                   <div className="w-6 text-center text-[10px] text-slate-400">{expandido === fila.id ? '🔽' : '▶️'}</div>
                 </div>
-
                 {expandido === fila.id && (
                   <div className="bg-slate-50/80 px-4 py-4 border-t border-slate-100 shadow-inner">
                     <div className="font-bold text-slate-600 text-[10px] uppercase tracking-wider mb-3 border-b border-slate-200 pb-2">⚽ Goles anotados contra:</div>
@@ -415,13 +758,9 @@ function VistaResultados({ partidos, jugadores }) {
 
         return (
           <div key={p.id || i} className="bg-white rounded-2xl shadow-md border border-slate-100 p-5 flex flex-col relative overflow-hidden transition-all hover:shadow-lg">
-            
             {p.jornada && (
-              <div className="text-center text-xs font-bold text-blue-600 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">
-                {p.jornada}
-              </div>
+              <div className="text-center text-xs font-bold text-blue-600 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">{p.jornada}</div>
             )}
-
             <div className="flex justify-between items-center mb-4 gap-2">
               <div className="w-[35%] text-right">
                 <div className="font-black text-slate-800 text-sm md:text-base leading-tight">{p.local}</div>
@@ -437,24 +776,21 @@ function VistaResultados({ partidos, jugadores }) {
                 <div className="text-xs text-slate-400 font-semibold">{managerVisitante}</div>
               </div>
             </div>
-
             {p.anotadores && p.anotadores.length > 0 && (
               <div className="bg-slate-50 rounded-xl p-3.5 text-[11px] md:text-xs text-slate-600 border border-slate-100">
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
-                  {p.anotadores.map((a, j) => (
-                    <li key={j} className="flex items-center gap-1.5 font-medium">{a}</li>
-                  ))}
+                  {p.anotadores.map((a, j) => <li key={j} className="flex items-center gap-1.5 font-medium">{a}</li>)}
                 </ul>
               </div>
             )}
           </div>
-        )
+        );
       })}
     </div>
   );
 }
 
-function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
+function VistaReportar({ jugadores, torneo, colPartidos, setVista, setResultadoReciente }) {
   const [jornada, setJornada] = useState('');
   const [local, setLocal] = useState('');
   const [visitante, setVisitante] = useState('');
@@ -462,6 +798,8 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
   const [golesVisitante, setGolesVisitante] = useState('');
   const [incidencias, setIncidencias] = useState([]);
   
+  const maxJornadas = torneo === 'champions' ? 19 : 17;
+
   const agregarIncidencia = () => {
     if (!local && !visitante) return alert('Selecciona los equipos primero');
     setIncidencias([...incidencias, { equipo: local || visitante, tipo: '⚽ Gol', jugador: '', cantidad: 1 }]);
@@ -474,9 +812,7 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
     setIncidencias(nuevas);
   };
 
-  const eliminarIncidencia = (index) => {
-    setIncidencias(incidencias.filter((_, i) => i !== index));
-  };
+  const eliminarIncidencia = (index) => setIncidencias(incidencias.filter((_, i) => i !== index));
 
   const guardarResultado = async (e) => {
     e.preventDefault();
@@ -498,7 +834,7 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
       fecha: new Date().toISOString()
     };
 
-    await addDoc(collection(db, 'partidos'), nuevoPartido);
+    await addDoc(collection(db, colPartidos), nuevoPartido);
     setResultadoReciente(nuevoPartido);
     setVista('tarjeta');
   };
@@ -506,17 +842,17 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
   return (
     <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
       <div className="bg-slate-50 p-6 border-b border-slate-100 text-center">
-        <h2 className="text-xl font-bold text-slate-800">Registrar Marcador</h2>
+        <h2 className="text-xl font-bold text-slate-800">Registrar Marcador ({torneo === 'champions' ? 'Champions' : 'Liga MX'})</h2>
         <p className="text-sm text-slate-500 mt-1">Ingresa el resultado final de tu partido</p>
       </div>
       
       <form onSubmit={guardarResultado} className="p-6 md:p-8 space-y-8">
-        
         <div className="mb-2">
-          <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 text-center">Jornada del Partido</label>
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 text-center">Jornada / Fase</label>
           <select className="w-full max-w-xs mx-auto block p-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 font-bold text-center" value={jornada} onChange={e => setJornada(e.target.value)} required>
             <option value="">Seleccionar Jornada...</option>
-            {[...Array(17).keys()].map(num => <option key={num + 1} value={`Jornada ${num + 1}`}>Jornada {num + 1}</option>)}
+            {[...Array(maxJornadas).keys()].map(num => <option key={num + 1} value={`Jornada ${num + 1}`}>Jornada {num + 1}</option>)}
+            <option value="Octavos de Final">Octavos de Final</option>
             <option value="Cuartos de Final">Cuartos de Final</option>
             <option value="Semifinal">Semifinal</option>
             <option value="Final">Final</option>
@@ -566,35 +902,25 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
                   {local && <option value={local}>{local}</option>}
                   {visitante && <option value={visitante}>{visitante}</option>}
                 </select>
-                
                 <select value={inc.tipo} onChange={e => actualizarIncidencia(index, 'tipo', e.target.value)} className="w-full md:w-1/4 p-2 text-sm bg-white border border-slate-200 rounded-lg outline-none font-bold">
                   <option value="⚽ Gol">⚽ Gol</option>
                   <option value="🟨 Tarjeta Amarilla">🟨 Tarjeta Amarilla</option>
                   <option value="🟥 Tarjeta Roja">🟥 Tarjeta Roja</option>
                 </select>
-                
                 <select value={inc.jugador} onChange={e => actualizarIncidencia(index, 'jugador', e.target.value)} className="w-full md:w-2/4 p-2 text-sm bg-white border border-slate-200 rounded-lg outline-none">
                   <option value="">Seleccionar Jugador...</option>
-                  {obtenerPlantilla(inc.equipo).map((jug, i) => (
+                  {obtenerPlantilla(inc.equipo, torneo).map((jug, i) => (
                     <option key={i} value={jug}>{jug}</option>
                   ))}
                 </select>
-
                 {inc.tipo === '⚽ Gol' && (
                   <div className="w-full md:w-28 flex flex-col">
-                    <label className="text-[10px] font-bold text-slate-500 uppercase text-center mb-1">Cantidad de goles</label>
-                    <select 
-                      value={inc.cantidad || 1} 
-                      onChange={e => actualizarIncidencia(index, 'cantidad', parseInt(e.target.value) || 1)} 
-                      className="w-full p-2 text-sm bg-white border border-slate-200 rounded-lg outline-none text-center font-bold text-blue-600"
-                    >
-                      {Array.from({ length: 20 }, (_, i) => i + 1).map(num => (
-                        <option key={num} value={num}>{num}</option>
-                      ))}
+                    <label className="text-[10px] font-bold text-slate-500 uppercase text-center mb-1">Goles</label>
+                    <select value={inc.cantidad || 1} onChange={e => actualizarIncidencia(index, 'cantidad', parseInt(e.target.value) || 1)} className="w-full p-2 text-sm bg-white border border-slate-200 rounded-lg outline-none text-center font-bold text-blue-600">
+                      {Array.from({ length: 20 }, (_, i) => i + 1).map(num => <option key={num} value={num}>{num}</option>)}
                     </select>
                   </div>
                 )}
-
                 <button type="button" onClick={() => eliminarIncidencia(index)} className="w-full md:w-auto px-3 py-2 mt-2 md:mt-0 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 font-bold self-end md:self-auto">X</button>
               </div>
             ))}
@@ -612,7 +938,7 @@ function VistaReportar({ jugadores, setVista, setResultadoReciente }) {
   );
 }
 
-function TarjetaResultado({ resultado, jugadores, setVista }) {
+function TarjetaResultado({ resultado, jugadores, torneo, setVista }) {
   const tarjetaRef = useRef(null);
   
   const compartirWhatsApp = async () => {
@@ -644,12 +970,12 @@ function TarjetaResultado({ resultado, jugadores, setVista }) {
           backgroundSize: 'cover', 
           backgroundPosition: 'center', 
           backgroundBlendMode: 'overlay', 
-          backgroundColor: 'rgba(11, 16, 28, 0.96)' 
+          backgroundColor: torneo === 'champions' ? 'rgba(15, 20, 48, 0.96)' : 'rgba(11, 16, 28, 0.96)'
         }}
       >
         <div className="text-center mb-5 mt-1">
           <span className="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-[10px] font-black tracking-[0.2em] text-white shadow-sm uppercase">
-            LIGA MX • {resultado.jornada || 'FC 27'}
+            {torneo === 'champions' ? 'CHAMPIONS' : 'LIGA MX'} • {resultado.jornada || 'FC 27'}
           </span>
         </div>
 
@@ -659,9 +985,7 @@ function TarjetaResultado({ resultado, jugadores, setVista }) {
             <div className="font-black text-base md:text-lg text-white mt-2 leading-tight break-words">{resultado.local}</div>
             <div className="text-[11px] text-slate-400 font-bold truncate mt-0.5">({managerLocal})</div>
           </div>
-          
           <div className="w-[10%] pt-6 font-black text-slate-500 text-xs tracking-widest flex-shrink-0">VS</div>
-          
           <div className="flex-1 min-w-0">
             <span className="bg-slate-700/40 text-slate-300 border border-slate-700/50 text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">VISITANTE</span>
             <div className="font-black text-base md:text-lg text-white mt-2 leading-tight break-words">{resultado.visitante}</div>
@@ -683,9 +1007,7 @@ function TarjetaResultado({ resultado, jugadores, setVista }) {
             <p className="font-bold text-slate-500 text-[10px] uppercase tracking-wider mb-2.5 border-b border-white/5 pb-1.5">REPORTE DEL PARTIDO</p>
             <ul className="space-y-2 text-xs font-semibold text-slate-200">
               {resultado.anotadores.map((a, i) => (
-                <li key={i} className="flex items-center gap-2 leading-tight bg-white/[0.02] p-1 px-2 rounded-lg border border-white/[0.03]">
-                  {a}
-                </li>
+                <li key={i} className="flex items-center gap-2 leading-tight bg-white/[0.02] p-1 px-2 rounded-lg border border-white/[0.03]">{a}</li>
               ))}
             </ul>
           </div>
@@ -700,8 +1022,9 @@ function TarjetaResultado({ resultado, jugadores, setVista }) {
   );
 }
 
-function VistaAdmin({ partidos, db }) {
+function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, colJugadores, db }) {
   const [pass, setPass] = useState('');
+  const [modoRegistro, setModoRegistro] = useState('existente'); // 'existente' | 'nuevo'
   const [nombre, setNombre] = useState('');
   const [equipo, setEquipo] = useState('');
   
@@ -716,16 +1039,26 @@ function VistaAdmin({ partidos, db }) {
     );
   }
 
+  const esCL = torneo === 'champions';
+  const equiposDisponibles = Object.keys(esCL ? PLANTILLAS_CHAMPIONS : PLANTILLAS_LIGAMX);
+
   const agregarJugador = async (e) => {
     e.preventDefault();
-    await addDoc(collection(db, 'jugadores'), { nombre, equipo });
+    if (!nombre || !equipo) return alert('Completa el jugador y su equipo.');
+    await addDoc(collection(db, colJugadores), { nombre: nombre.trim(), equipo: equipo.trim() });
     setNombre(''); setEquipo('');
-    alert('✅ Participante agregado correctamente a la base de datos.');
+    alert(`✅ Participante inscrito en ${esCL ? 'Champions League' : 'Liga MX'}.`);
+  };
+
+  const eliminarJugador = async (id) => {
+    if (window.confirm('¿Eliminar a este participante del torneo?')) {
+      await deleteDoc(doc(db, colJugadores, id));
+    }
   };
 
   const eliminarPartido = async (id) => {
-    if(window.confirm('¿Estás seguro de eliminar este partido? Esta acción no se puede deshacer y los puntos/goles se restarán automáticamente.')) {
-      await deleteDoc(doc(db, 'partidos', id));
+    if (window.confirm('¿Estás seguro de eliminar este partido? Los puntos y goles se restarán automáticamente.')) {
+      await deleteDoc(doc(db, colPartidos, id));
       alert('🗑️ Partido eliminado.');
     }
   };
@@ -735,25 +1068,98 @@ function VistaAdmin({ partidos, db }) {
       <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-100">
         <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
           <span className="text-2xl">⚙️</span>
-          <h2 className="text-xl font-bold text-slate-800">Panel de Administración</h2>
+          <h2 className="text-xl font-bold text-slate-800">Admin: {esCL ? '🇪🇺 Champions League' : '🇲🇽 Liga MX'}</h2>
         </div>
+
+        {esCL && (
+          <div className="flex gap-2 mb-5 bg-slate-100 p-1 rounded-xl">
+            <button
+              type="button"
+              onClick={() => { setModoRegistro('existente'); setNombre(''); }}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${modoRegistro === 'existente' ? 'bg-indigo-600 text-white shadow' : 'text-slate-600'}`}
+            >
+              Elegir Jugador de Liga MX
+            </button>
+            <button
+              type="button"
+              onClick={() => { setModoRegistro('nuevo'); setNombre(''); }}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${modoRegistro === 'nuevo' ? 'bg-indigo-600 text-white shadow' : 'text-slate-600'}`}
+            >
+              + Inscribir Jugador Nuevo
+            </button>
+          </div>
+        )}
+
         <form onSubmit={agregarJugador} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Nombre o ID del Jugador</label>
-            <input type="text" placeholder="Ej. Edgar" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" value={nombre} onChange={e => setNombre(e.target.value)} required />
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+              {esCL && modoRegistro === 'existente' ? 'Seleccionar Jugador Actual (Liga MX)' : 'Nombre o ID del Jugador'}
+            </label>
+            {esCL && modoRegistro === 'existente' ? (
+              <select
+                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none"
+                value={nombre}
+                onChange={e => setNombre(e.target.value)}
+                required
+              >
+                <option value="">Elegir jugador existente...</option>
+                {jugadoresMX.map(j => (
+                  <option key={j.id} value={j.nombre}>{j.nombre} (Ex {j.equipo})</option>
+                ))}
+              </select>
+            ) : (
+              <input
+                type="text"
+                placeholder="Ej. Dylan"
+                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+                value={nombre}
+                onChange={e => setNombre(e.target.value)}
+                required
+              />
+            )}
           </div>
+
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Equipo Liga MX</label>
-            <input type="text" placeholder="Ej. Pachuca" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition-all" value={equipo} onChange={e => setEquipo(e.target.value)} required />
+            <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
+              Equipo ({esCL ? 'Champions League' : 'Liga MX'})
+            </label>
+            <select
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"
+              value={equipo}
+              onChange={e => setEquipo(e.target.value)}
+              required
+            >
+              <option value="">Seleccionar Equipo...</option>
+              {equiposDisponibles.map(eq => (
+                <option key={eq} value={eq}>{eq}</option>
+              ))}
+            </select>
           </div>
-          <button type="submit" className="w-full mt-4 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition-colors">+ Inscribir Participante</button>
+
+          <button type="submit" className="w-full mt-4 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl shadow-lg transition-colors">
+            + Asignar / Inscribir Participante
+          </button>
         </form>
+
+        {jugadores.length > 0 && (
+          <div className="mt-6 pt-5 border-t border-slate-100">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Inscritos en {esCL ? 'Champions' : 'Liga MX'} ({jugadores.length})</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
+              {jugadores.map(j => (
+                <div key={j.id} className="flex justify-between items-center bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                  <span className="font-bold text-slate-700 truncate">{j.nombre} <span className="text-slate-400 font-normal">({j.equipo})</span></span>
+                  <button onClick={() => eliminarJugador(j.id)} className="text-red-500 hover:text-red-700 font-bold ml-2">✕</button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-100">
         <div className="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
           <span className="text-2xl">🗑️</span>
-          <h2 className="text-xl font-bold text-slate-800">Eliminar Registros (Duplicados)</h2>
+          <h2 className="text-xl font-bold text-slate-800">Eliminar Partidos ({esCL ? 'Champions' : 'Liga MX'})</h2>
         </div>
         <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
           {partidos.length === 0 ? (
@@ -772,7 +1178,6 @@ function VistaAdmin({ partidos, db }) {
                   Eliminar
                 </button>
               </div>
-              
               {p.anotadores && p.anotadores.length > 0 && (
                 <div className="bg-white p-2.5 rounded-lg border border-slate-100 text-[10px] text-slate-600">
                   <ul className="list-disc pl-4 space-y-1">

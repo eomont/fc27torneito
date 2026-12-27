@@ -35,6 +35,7 @@ const PLANTILLAS_CHAMPIONS = {
   "Arsenal": ["David Raya", "Kepa Arrizabalaga", "William Saliba", "Gabriel Magalhães", "Jurriën Timber", "Ben White", "Riccardo Calafiori", "Myles Lewis-Skelly", "Declan Rice", "Martín Zubimendi", "Martin Ødegaard", "Mikel Merino", "Eberechi Eze", "Bukayo Saka", "Gabriel Martinelli", "Viktor Gyökeres", "Kai Havertz", "Leandro Trossard", "Noni Madueke"],
   "Liverpool": ["Alisson Becker", "Giorgi Mamardashvili", "Virgil van Dijk", "Ibrahima Konaté", "Jeremie Frimpong", "Milos Kerkez", "Andrew Robertson", "Conor Bradley", "Alexis Mac Allister", "Ryan Gravenberch", "Dominik Szoboszlai", "Florian Wirtz", "Curtis Jones", "Mohamed Salah", "Cody Gakpo", "Alexander Isak", "Hugo Ekitike", "Federico Chiesa"],
   "Inter de Milán": ["Yann Sommer", "Josep Martínez", "Alessandro Bastoni", "Benjamin Pavard", "Francesco Acerbi", "Yann Bisseck", "Denzel Dumfries", "Federico Dimarco", "Nicolò Barella", "Hakan Çalhanoğlu", "Henrikh Mkhitaryan", "Davide Frattesi", "Piotr Zieliński", "Lautaro Martínez", "Marcus Thuram", "Ange-Yoan Bonny"],
+  "Lombardía FC": ["Yann Sommer", "Josep Martínez", "Alessandro Bastoni", "Benjamin Pavard", "Francesco Acerbi", "Yann Bisseck", "Denzel Dumfries", "Federico Dimarco", "Nicolò Barella", "Hakan Çalhanoğlu", "Henrikh Mkhitaryan", "Davide Frattesi", "Piotr Zieliński", "Lautaro Martínez", "Marcus Thuram", "Ange-Yoan Bonny"],
   "Atlético de Madrid": ["Jan Oblak", "Juan Musso", "José María Giménez", "Robin Le Normand", "Clément Lenglet", "Marcos Llorente", "Nahuel Molina", "Álex Baena", "Pablo Barrios", "Conor Gallagher", "Koke", "Johnny Cardoso", "Giuliano Simeone", "Julián Álvarez", "Antoine Griezmann", "Alexander Sørloth", "Thiago Almada"],
   "Chelsea": ["Robert Sánchez", "Filip Jörgensen", "Reece James", "Levi Colwill", "Wesley Fofana", "Marc Cucurella", "Malo Gusto", "Moisés Caicedo", "Enzo Fernández", "Roméo Lavia", "Cole Palmer", "Pedro Neto", "Estêvão", "Jamie Gittens", "João Pedro", "Liam Delap", "Nicolas Jackson"],
   "Juventus": ["Michele Di Gregorio", "Mattia Perin", "Bremer", "Federico Gatti", "Pierre Kalulu", "Andrea Cambiaso", "Manuel Locatelli", "Khéphren Thuram", "Teun Koopmeiners", "Weston McKennie", "Kenan Yıldız", "Francisco Conceição", "Jonathan David", "Dušan Vlahović", "Nico González"],
@@ -45,7 +46,6 @@ const PLANTILLAS_CHAMPIONS = {
   "Aston Villa": ["Emiliano Martínez", "Ezri Konsa", "Pau Torres", "Matty Cash", "Lucas Digne", "Ian Maatsen", "Amadou Onana", "Youri Tielemans", "Boubacar Kamara", "John McGinn", "Morgan Rogers", "Leon Bailey", "Ollie Watkins", "Donyell Malen"],
   "Real Betis": ["Álvaro Valles", "Adrián", "Marc Bartra", "Diego Llorente", "Natan", "Héctor Bellerín", "Romain Perraud", "Marc Roca", "Pablo Fornals", "Giovani Lo Celso", "Isco", "Antony", "Abde Ezzalzouli", "Cucho Hernández", "Cédric Bakambu"],
   "Galatasaray": ["Fernando Muslera", "Günay Güvenç", "Davinson Sánchez", "Abdülkerim Bardakcı", "Kaan Ayhan", "Ismail Jakobs", "Lucas Torreira", "Gabriel Sara", "Mario Lemina", "İlkay Gündoğan", "Leroy Sané", "Barış Alper Yılmaz", "Yunus Akgün", "Victor Osimhen", "Mauro Icardi"],
-  "Al-Nassr": ["Bento", "Mohamed Simakan", "Aymeric Laporte", "Iñigo Martínez", "Sultan Al-Ghannam", "Nawaf Boushal", "Marcelo Brozović", "Otávio", "Abdullah Al-Khaibari", "Sadio Mané", "Kingsley Coman", "João Félix", "Cristiano Ronaldo", "Jhon Durán"],
   "AC Milan": ["Mike Maignan", "Fikayo Tomori", "Strahinja Pavlović", "Matteo Gabbia", "Tijjani Reijnders", "Youssouf Fofana", "Luka Modrić", "Christian Pulisic", "Rafael Leão", "Santiago Giménez"],
   "Bayer Leverkusen": ["Mark Flekken", "Edmond Tapsoba", "Piero Hincapié", "Alejandro Grimaldo", "Exequiel Palacios", "Robert Andrich", "Aleix García", "Malik Tillman", "Patrik Schick", "Victor Boniface"]
 };
@@ -85,7 +85,7 @@ const BOMBO_MEDIOS = [
   { manager: "Dylan", equipo: "Aston Villa" },
   { manager: "Joseph", equipo: "Real Betis" },
   { manager: "Hugo", equipo: "Galatasaray" },
-  { manager: "Edgar", equipo: "Al-Nassr" },
+  { manager: "Edgar", equipo: "Lombardía FC" },
   { manager: "Félix", equipo: "Por definir" }
 ];
 
@@ -157,8 +157,7 @@ const equiposCoinciden = (eq1, eq2) => {
   if (n2.includes('man united') && n1.includes('manchester united')) return true;
   if ((n1.includes('napoles') || n1.includes('napoli')) && (n2.includes('napoles') || n2.includes('napoli'))) return true;
   if (n1.includes('inter') && n2.includes('inter')) return true;
-  if (n1.includes('al nassr') && n2.includes('al-nassr')) return true;
-  if (n2.includes('al nassr') && n1.includes('al-nassr')) return true;
+  if (n1.includes('lombardia') && n2.includes('lombardia')) return true;
   if (n1.includes('bayern') && n2.includes('bayern')) return true;
   if ((n1 === 'madrid' || n1 === 'real madrid') && (n2 === 'madrid' || n2 === 'real madrid')) return true;
   return n1.includes(n2) || n2.includes(n1);

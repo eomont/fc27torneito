@@ -229,7 +229,7 @@ export default function App() {
   const colJugadores = esCL ? 'jugadores_champions' : 'jugadores';
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-12">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-12 text-left">
       <header className={`${esCL ? 'bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-950' : 'bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900'} text-white shadow-lg pb-6 pt-6 px-4 rounded-b-[2.5rem] mb-8 transition-colors duration-500`}>
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex bg-black/30 p-1 rounded-full border border-white/15 mb-4">

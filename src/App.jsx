@@ -25,30 +25,8 @@ const PLANTILLAS_LIGAMX = {
   "Santos Laguna": ["Carlos Acevedo", "Héctor Holguín", "Bruno Amione", "Franco Pardo", "Efraín Orona", "Felipe Sánchez", "Geovanni Pérez", "Emmanuel Echeverría", "Kevin Picón", "Mauricio Cuevas", "José Abella", "Aldo López", "Salvador Mariscal", "Javier Güémez", "Pedro Aquino", "Facundo Cáseres", "Nelson Cedillo", "Ezequiel Bullaude", "Fran Villalba", "Luis Gómez", "Joshua Mancha", "Kevin Palacios", "Diego González", "Ramiro Sordo", "Diego Medina", "Lucas Di Yorio", "Eduardo Aguirre", "Esteban Lozano", "Tahiel Jiménez"]
 };
 
-// BASE DE DATOS DE JUGADORES FC 27 - CHAMPIONS LEAGUE
-const PLANTILLAS_CHAMPIONS = {
-  "Real Madrid": ["Thibaut Courtois", "Andriy Lunin", "Dani Carvajal", "Trent Alexander-Arnold", "Éder Militão", "Antonio Rüdiger", "Raúl Asencio", "Dean Huijsen", "Ferland Mendy", "Fran García", "Federico Valverde", "Aurélien Tchouaméni", "Eduardo Camavinga", "Jude Bellingham", "Arda Güler", "Brahim Díaz", "Dani Ceballos", "Vinícius Júnior", "Kylian Mbappé", "Rodrygo", "Endrick"],
-  "Barcelona": ["Marc-André ter Stegen", "Wojciech Szczęsny", "Joan García", "Jules Koundé", "Pau Cubarsí", "Ronald Araújo", "Alejandro Balde", "Iñigo Martínez", "Eric García", "Pedri", "Gavi", "Frenkie de Jong", "Dani Olmo", "Fermín López", "Marc Casadó", "Lamine Yamal", "Raphinha", "Robert Lewandowski", "Ferran Torres", "Marcus Rashford"],
-  "PSG": ["Gianluigi Donnarumma", "Lucas Chevalier", "Achraf Hakimi", "Marquinhos", "Willian Pacho", "Nuno Mendes", "Lucas Beraldo", "Vitinha", "João Neves", "Fabián Ruiz", "Warren Zaïre-Emery", "Lee Kang-in", "Ousmane Dembélé", "Khvicha Kvaratskhelia", "Bradley Barcola", "Désiré Doué", "Gonçalo Ramos"],
-  "Bayern Múnich": ["Manuel Neuer", "Jonas Urbig", "Joshua Kimmich", "Dayot Upamecano", "Jonathan Tah", "Kim Min-jae", "Alphonso Davies", "Konrad Laimer", "Aleksandar Pavlović", "Leon Goretzka", "Jamal Musiala", "Michael Olise", "Luis Díaz", "Serge Gnabry", "Harry Kane", "Lennart Karl"],
-  "Manchester City": ["Ederson", "James Trafford", "Rúben Dias", "Joško Gvardiol", "John Stones", "Abdukodir Khusanov", "Rayan Aït-Nouri", "Rico Lewis", "Rodri", "Tijjani Reijnders", "Phil Foden", "Rayan Cherki", "Bernardo Silva", "Nico González", "Erling Haaland", "Omar Marmoush", "Jérémy Doku", "Savinho"],
-  "Arsenal": ["David Raya", "Kepa Arrizabalaga", "William Saliba", "Gabriel Magalhães", "Jurriën Timber", "Ben White", "Riccardo Calafiori", "Myles Lewis-Skelly", "Declan Rice", "Martín Zubimendi", "Martin Ødegaard", "Mikel Merino", "Eberechi Eze", "Bukayo Saka", "Gabriel Martinelli", "Viktor Gyökeres", "Kai Havertz", "Leandro Trossard", "Noni Madueke"],
-  "Liverpool": ["Alisson Becker", "Giorgi Mamardashvili", "Virgil van Dijk", "Ibrahima Konaté", "Jeremie Frimpong", "Milos Kerkez", "Andrew Robertson", "Conor Bradley", "Alexis Mac Allister", "Ryan Gravenberch", "Dominik Szoboszlai", "Florian Wirtz", "Curtis Jones", "Mohamed Salah", "Cody Gakpo", "Alexander Isak", "Hugo Ekitike", "Federico Chiesa"],
-  "Inter de Milán": ["Yann Sommer", "Josep Martínez", "Alessandro Bastoni", "Benjamin Pavard", "Francesco Acerbi", "Yann Bisseck", "Denzel Dumfries", "Federico Dimarco", "Nicolò Barella", "Hakan Çalhanoğlu", "Henrikh Mkhitaryan", "Davide Frattesi", "Piotr Zieliński", "Lautaro Martínez", "Marcus Thuram", "Ange-Yoan Bonny"],
-  "Atlético de Madrid": ["Jan Oblak", "Juan Musso", "José María Giménez", "Robin Le Normand", "Clément Lenglet", "Marcos Llorente", "Nahuel Molina", "Álex Baena", "Pablo Barrios", "Conor Gallagher", "Koke", "Johnny Cardoso", "Giuliano Simeone", "Julián Álvarez", "Antoine Griezmann", "Alexander Sørloth", "Thiago Almada"],
-  "Chelsea": ["Robert Sánchez", "Filip Jörgensen", "Reece James", "Levi Colwill", "Wesley Fofana", "Marc Cucurella", "Malo Gusto", "Moisés Caicedo", "Enzo Fernández", "Roméo Lavia", "Cole Palmer", "Pedro Neto", "Estêvão", "Jamie Gittens", "João Pedro", "Liam Delap", "Nicolas Jackson"],
-  "Juventus": ["Michele Di Gregorio", "Mattia Perin", "Bremer", "Federico Gatti", "Pierre Kalulu", "Andrea Cambiaso", "Manuel Locatelli", "Khéphren Thuram", "Teun Koopmeiners", "Weston McKennie", "Kenan Yıldız", "Francisco Conceição", "Jonathan David", "Dušan Vlahović", "Nico González"],
-  "Borussia Dortmund": ["Gregor Kobel", "Nico Schlotterbeck", "Waldemar Anton", "Niklas Süle", "Julian Ryerson", "Yan Couto", "Felix Nmecha", "Pascal Groß", "Jobe Bellingham", "Marcel Sabitzer", "Julian Brandt", "Karim Adeyemi", "Serhou Guirassy", "Maximilian Beier"],
-  "Manchester United": ["André Onana", "Altay Bayındır", "Matthijs de Ligt", "Lisandro Martínez", "Leny Yoro", "Noussair Mazraoui", "Diogo Dalot", "Patrick Dorgu", "Bruno Fernandes", "Kobbie Mainoo", "Manuel Ugarte", "Casemiro", "Amad Diallo", "Matheus Cunha", "Bryan Mbeumo", "Benjamin Šeško", "Joshua Zirkzee"],
-  "Tottenham": ["Guglielmo Vicario", "Cristian Romero", "Micky van de Ven", "Pedro Porro", "Destiny Udogie", "Rodrigo Bentancur", "Pape Matar Sarr", "Lucas Bergvall", "James Maddison", "Dejan Kulusevski", "Mohammed Kudus", "Brennan Johnson", "Dominic Solanke", "Richarlison", "Mathys Tel"],
-  "Napoli": ["Alex Meret", "Vanja Milinković-Savić", "Alessandro Buongiorno", "Amir Rrahmani", "Giovanni Di Lorenzo", "Mathías Olivera", "Stanislav Lobotka", "Scott McTominay", "André-Frank Zambo Anguissa", "Kevin De Bruyne", "Matteo Politano", "David Neres", "Noa Lang", "Romelu Lukaku", "Lorenzo Lucca"],
-  "Aston Villa": ["Emiliano Martínez", "Ezri Konsa", "Pau Torres", "Matty Cash", "Lucas Digne", "Ian Maatsen", "Amadou Onana", "Youri Tielemans", "Boubacar Kamara", "John McGinn", "Morgan Rogers", "Leon Bailey", "Ollie Watkins", "Donyell Malen"],
-  "Real Betis": ["Álvaro Valles", "Adrián", "Marc Bartra", "Diego Llorente", "Natan", "Héctor Bellerín", "Romain Perraud", "Marc Roca", "Pablo Fornals", "Giovani Lo Celso", "Isco", "Antony", "Abde Ezzalzouli", "Cucho Hernández", "Cédric Bakambu"],
-  "Galatasaray": ["Fernando Muslera", "Günay Güvenç", "Davinson Sánchez", "Abdülkerim Bardakcı", "Kaan Ayhan", "Ismail Jakobs", "Lucas Torreira", "Gabriel Sara", "Mario Lemina", "İlkay Gündoğan", "Leroy Sané", "Barış Alper Yılmaz", "Yunus Akgün", "Victor Osimhen", "Mauro Icardi"],
-  "Athletic Club": ["Unai Simón", "Álex Padilla", "Dani Vivian", "Aitor Paredes", "Yeray Álvarez", "Aymeric Laporte", "Jesús Areso", "Hugo Rincón", "Yuri Berchiche", "Johaneko Louis-Jean", "Beñat Prados", "Oihan Sancet", "Iñigo Ruiz de Galarreta", "Mikel Jauregizar", "Alejandro Rego", "Beñat Gerenabarrena", "Peio Canales", "Álex Berenguer", "Iñaki Williams", "Nico Williams", "Gorka Guruzeta", "Maroan Sannadi", "Nico Serrano", "Robert Navarro", "Álvaro Djaló"],
-  "AC Milan": ["Mike Maignan", "Fikayo Tomori", "Strahinja Pavlović", "Matteo Gabbia", "Tijjani Reijnders", "Youssouf Fofana", "Luka Modrić", "Christian Pulisic", "Rafael Leão", "Santiago Giménez"],
-  "Bayer Leverkusen": ["Mark Flekken", "Edmond Tapsoba", "Piero Hincapié", "Alejandro Grimaldo", "Exequiel Palacios", "Robert Andrich", "Aleix García", "Malik Tillman", "Patrik Schick", "Victor Boniface"]
-};
+// BASE DE DATOS COMPLETA DE PLANTILLAS CHAMPIONS LEAGUE (TEMPORADA 2026-27 · 20 CLUBES · 567 JUGADORES)
+const PLANTILLAS_CHAMPIONS_DETALLE = {"Liverpool":{"formacion":"4-2-3-1","jugadores":[{"n":"Alisson Becker","p":"POR","r":"T"},{"n":"Joe Gomez","p":"DFC / LD / LI","r":"T"},{"n":"Jérémy Jacquet","p":"DFC","r":"T"},{"n":"Milos Kerkez","p":"LI","r":"T"},{"n":"Jeremie Frimpong","p":"LD / CAD / ED","r":"T"},{"n":"Dominik Szoboszlai","p":"MCO / MC / LD","r":"T"},{"n":"Alexis Mac Allister","p":"MC","r":"T"},{"n":"Trey Nyoni","p":"MCD / MC","r":"T"},{"n":"Alexander Isak","p":"DC","r":"T"},{"n":"Víctor Muñoz","p":"EI / ED / DC","r":"T"},{"n":"Rio Ngumoha","p":"EI / ED","r":"T"},{"n":"Giorgi Mamardashvili","p":"POR","r":"S"},{"n":"Freddie Woodman","p":"POR","r":"S"},{"n":"Vítězslav Jaroš","p":"POR","r":"S"},{"n":"Harvey Davies","p":"POR","r":"S"},{"n":"Virgil van Dijk","p":"DFC","r":"S"},{"n":"Conor Bradley","p":"LD","r":"S"},{"n":"Giovanni Leoni","p":"DFC","r":"S"},{"n":"Kostas Tsimikas","p":"LI","r":"S"},{"n":"Ronald Araújo","p":"DFC / LD","r":"S"},{"n":"Luke Chambers","p":"LI / DFC","r":"S"},{"n":"Wataru Endō","p":"MCD / DFC","r":"S"},{"n":"Florian Wirtz","p":"MCO / MI","r":"S"},{"n":"Ryan Gravenberch","p":"MCD / MC","r":"S"},{"n":"James McConnell","p":"MC","r":"S"},{"n":"Federico Chiesa","p":"ED / DC","r":"S"},{"n":"Cody Gakpo","p":"EI / ED / DC","r":"S"},{"n":"Hugo Ekitike","p":"DC","r":"S"},{"n":"Bradley Barcola","p":"EI / ED","r":"S"},{"n":"Lewis Koumas","p":"DC / EI / ED","r":"S"},{"n":"Jayden Danns","p":"DC","r":"S"}]},"Athletic Club":{"formacion":"4-2-3-1","jugadores":[{"n":"Unai Simón","p":"POR","r":"T"},{"n":"Dani Vivian","p":"DFC","r":"T"},{"n":"Aymeric Laporte","p":"DFC","r":"T"},{"n":"Hugo Rincón","p":"LD","r":"T"},{"n":"Yuri Berchiche","p":"LI","r":"T"},{"n":"Oihan Sancet","p":"MCO","r":"T"},{"n":"Iñigo Ruiz de Galarreta","p":"MC / MCD","r":"T"},{"n":"Beñat Gerenabarrena","p":"MC / MCD","r":"T"},{"n":"Iñaki Williams","p":"DC / ED","r":"T"},{"n":"Nico Williams","p":"EI / ED","r":"T"},{"n":"Robert Navarro","p":"ED / MCO","r":"T"},{"n":"Álex Padilla","p":"POR","r":"S"},{"n":"Mikel Santos","p":"POR","r":"S"},{"n":"Aitor Paredes","p":"DFC","r":"S"},{"n":"Yeray Álvarez","p":"DFC","r":"S"},{"n":"Jesús Areso","p":"LD","r":"S"},{"n":"Iker Monreal","p":"DFC","r":"S"},{"n":"Johaneko Louis-Jean","p":"LD","r":"S"},{"n":"Unai Egiluz","p":"DFC","r":"S"},{"n":"Beñat Prados","p":"MCD / MC","r":"S"},{"n":"Mikel Jauregizar","p":"MC / MCD","r":"S"},{"n":"Alejandro Rego","p":"MC","r":"S"},{"n":"Peio Canales","p":"MCO / MC","r":"S"},{"n":"Selton Sánchez","p":"MC","r":"S"},{"n":"Álex Berenguer","p":"EI / ED / MCO","r":"S"},{"n":"Gorka Guruzeta","p":"DC","r":"S"},{"n":"Maroan Sannadi","p":"DC","r":"S"},{"n":"Nico Serrano","p":"EI / ED","r":"S"},{"n":"Álvaro Djaló","p":"EI / ED","r":"S"},{"n":"Asier Hierro","p":"DC","r":"S"}]},"Juventus":{"formacion":"3-4-2-1","jugadores":[{"n":"Guglielmo Vicario","p":"POR","r":"T"},{"n":"Zeki Çelik","p":"LD / CAD / DFC","r":"T"},{"n":"Bremer","p":"DFC","r":"T"},{"n":"Pierre Kalulu","p":"DFC / LD","r":"T"},{"n":"Andrea Cambiaso","p":"LI / CAI / LD","r":"T"},{"n":"Jhon Lucumí","p":"DFC","r":"T"},{"n":"Teun Koopmeiners","p":"MC / MCD / MCO","r":"T"},{"n":"Weston McKennie","p":"MC / LD / CAD","r":"T"},{"n":"Nico González","p":"MCO / ED / EI","r":"T"},{"n":"Randal Kolo Muani","p":"DC / MP","r":"T"},{"n":"Nick Woltemade","p":"DC / MCO","r":"T"},{"n":"Kamil Grabara","p":"POR","r":"S"},{"n":"Carlo Pinsoglio","p":"POR","r":"S"},{"n":"Neto","p":"POR","r":"S"},{"n":"Federico Gatti","p":"DFC","r":"S"},{"n":"Lloyd Kelly","p":"DFC / LI","r":"S"},{"n":"Daniele Rugani","p":"DFC","r":"S"},{"n":"Juan Cabal","p":"DFC / LI","r":"S"},{"n":"Filippo Pagnucco","p":"LI / CAI","r":"S"},{"n":"Manuel Locatelli","p":"MC / MCD","r":"S"},{"n":"Douglas Luiz","p":"MC","r":"S"},{"n":"Kerim Alajbegović","p":"MCO / EI","r":"S"},{"n":"Khéphren Thuram","p":"MC","r":"S"},{"n":"Pape Matar Sarr","p":"MC / MCO","r":"S"},{"n":"Augusto Owusu","p":"MC / MCD","r":"S"},{"n":"Stefano Turco","p":"LD / MD","r":"S"},{"n":"Francisco Conceição","p":"ED / EI","r":"S"},{"n":"Kenan Yıldız","p":"MCO / MP","r":"S"},{"n":"Edon Zhegrova","p":"ED / EI","r":"S"},{"n":"Jérémie Boga","p":"EI / MCO","r":"S"},{"n":"Arkadiusz Milik","p":"DC","r":"S"},{"n":"Jeff Ekhator","p":"DC / ED","r":"S"},{"n":"Justin Oboavwoduo","p":"DC","r":"S"}]},"Chelsea":{"formacion":"4-2-3-1","jugadores":[{"n":"Emiliano Martínez","p":"POR","r":"T"},{"n":"Maxence Lacroix","p":"DFC","r":"T"},{"n":"Levi Colwill","p":"DFC","r":"T"},{"n":"Malo Gusto","p":"LD","r":"T"},{"n":"Pep Chavarría","p":"LI","r":"T"},{"n":"Cole Palmer","p":"MCO / ED","r":"T"},{"n":"Morgan Rogers","p":"MCO / EI","r":"T"},{"n":"Moisés Caicedo","p":"MCD","r":"T"},{"n":"Roméo Lavia","p":"MCD","r":"T"},{"n":"Pedro Neto","p":"ED / EI","r":"T"},{"n":"Danny Welbeck","p":"DC","r":"T"},{"n":"Teddy Sharman-Lowe","p":"POR","r":"S"},{"n":"Mike Penders","p":"POR","r":"S"},{"n":"Gabriel Slonina","p":"POR","r":"S"},{"n":"Marco Palestra","p":"LD","r":"S"},{"n":"Wesley Fofana","p":"DFC","r":"S"},{"n":"Jorrel Hato","p":"LI","r":"S"},{"n":"Reece James","p":"LD","r":"S"},{"n":"Aarón Anselmino","p":"DFC","r":"S"},{"n":"Josh Acheampong","p":"LD / DFC","r":"S"},{"n":"Olutayo Subuloye","p":"DFC","r":"S"},{"n":"Valentín Barco","p":"MC","r":"S"},{"n":"Jordan Henderson","p":"MC","r":"S"},{"n":"Reggie Watson","p":"MC","r":"S"},{"n":"Mahdi Nicoll-Jazuli","p":"MC","r":"S"},{"n":"João Pedro","p":"DC","r":"S"},{"n":"Jamie Gittens","p":"EI / ED","r":"S"},{"n":"Emmanuel Emegha","p":"DC","r":"S"},{"n":"Geovany Quenda","p":"ED","r":"S"},{"n":"Estêvão","p":"ED","r":"S"}]},"Atlético de Madrid":{"formacion":"4-4-2","jugadores":[{"n":"Jan Oblak","p":"POR","r":"T"},{"n":"Dávid Hancko","p":"DFC / LI","r":"T"},{"n":"Cristian Romero","p":"DFC","r":"T"},{"n":"Álex Grimaldo","p":"LI / MI","r":"T"},{"n":"Johnny Cardoso","p":"MCD / MC","r":"T"},{"n":"Koke","p":"MC","r":"T"},{"n":"Lee Kang-in","p":"MCO / MP / ED","r":"T"},{"n":"Pablo Barrios","p":"MC / MI","r":"T"},{"n":"Marcos Llorente","p":"LD / MD / MC","r":"T"},{"n":"Arnau Ortiz","p":"MI / MP / DC","r":"T"},{"n":"Giuliano Simeone","p":"MD / ED","r":"T"},{"n":"Juan Musso","p":"POR","r":"S"},{"n":"Salvi Esquivel","p":"POR","r":"S"},{"n":"Marc Pubill","p":"LD","r":"S"},{"n":"Robin Le Normand","p":"DFC","r":"S"},{"n":"Jorge Domínguez","p":"DFC","r":"S"},{"n":"Dani Martínez","p":"DEF","r":"S"},{"n":"Obed Vargas","p":"MC","r":"S"},{"n":"Rodri Mendoza","p":"MC","r":"S"},{"n":"Álex Baena","p":"MCO / MI","r":"S"},{"n":"Morten Hjulmand","p":"MCD / MC","r":"S"},{"n":"Jorge Castillo","p":"MC","r":"S"},{"n":"Alexander Sørloth","p":"DC","r":"S"},{"n":"Ademola Lookman","p":"EI / MP","r":"S"},{"n":"Jonathan David","p":"DC","r":"S"},{"n":"Julián Alvarez","p":"DC / MP","r":"S"}]},"Galatasaray":{"formacion":"4-2-3-1","jugadores":[{"n":"Uğurcan Çakır","p":"POR","r":"T"},{"n":"Ismail Jakobs","p":"LI","r":"T"},{"n":"Dávinson Sánchez","p":"DFC","r":"T"},{"n":"Abdülkerim Bardakcı","p":"DFC","r":"T"},{"n":"Roland Sallai","p":"LD / ED","r":"T"},{"n":"Gabriel Sara","p":"MC","r":"T"},{"n":"Yunus Akgün","p":"ED","r":"T"},{"n":"Lucas Torreira","p":"MCD","r":"T"},{"n":"Barış Alper Yılmaz","p":"EI / ED","r":"T"},{"n":"Aleksey Batrakov","p":"MCO","r":"T"},{"n":"Victor Osimhen","p":"DC","r":"T"},{"n":"Günay Güvenç","p":"POR","r":"S"},{"n":"Jankat Yılmaz","p":"POR","r":"S"},{"n":"Enes Emre Büyük","p":"POR","r":"S"},{"n":"El Chadaille Bitshiabu","p":"DFC","r":"S"},{"n":"Eren Elmalı","p":"LI","r":"S"},{"n":"Kaan Ayhan","p":"DFC / LD / MCD","r":"S"},{"n":"Kazımcan Karataş","p":"LI","r":"S"},{"n":"Wilfried Singo","p":"LD","r":"S"},{"n":"Arda Ünyay","p":"DFC","r":"S"},{"n":"Eyüp Aydın","p":"MCD","r":"S"},{"n":"Leroy Sané","p":"ED","r":"S"},{"n":"Lesley Ugochukwu","p":"MCD","r":"S"},{"n":"İlkay Gündoğan","p":"MC","r":"S"},{"n":"Rafael Leão","p":"EI","r":"S"},{"n":"Armando Güner","p":"ED","r":"S"},{"n":"Berat Luş","p":"EI","r":"S"},{"n":"Renato Nhaga","p":"MC","r":"S"},{"n":"Mario Lemina","p":"MCD","r":"S"},{"n":"Deniz Gül","p":"DC","r":"S"},{"n":"Ada Yüzgeç","p":"DC","r":"S"}]},"Aston Villa":{"formacion":"4-2-3-1","jugadores":[{"n":"Zion Suzuki","p":"POR","r":"T"},{"n":"Matty Cash","p":"LD","r":"T"},{"n":"Taylor Harwood-Bellis","p":"DFC","r":"T"},{"n":"Tyrone Mings","p":"DFC","r":"T"},{"n":"Ian Maatsen","p":"LI","r":"T"},{"n":"Ross Barkley","p":"MC","r":"T"},{"n":"John McGinn","p":"MC / ED","r":"T"},{"n":"Boubacar Kamara","p":"MCD","r":"T"},{"n":"Emiliano Buendía","p":"MCO","r":"T"},{"n":"Johan Manzambi","p":"MC / MI","r":"T"},{"n":"Nicolas Jackson","p":"DC","r":"T"},{"n":"Marco Bizot","p":"POR","r":"S"},{"n":"James Wright","p":"POR","r":"S"},{"n":"Victor Lindelöf","p":"DFC","r":"S"},{"n":"Matteo Ruggeri","p":"LI","r":"S"},{"n":"Pau Torres","p":"DFC","r":"S"},{"n":"Aaron Wan-Bissaka","p":"LD","r":"S"},{"n":"Modou Kéba Cissé","p":"DFC","r":"S"},{"n":"Travis Patterson","p":"LI","r":"S"},{"n":"Jamaldeen Jimoh-Aloba","p":"MCO","r":"S"},{"n":"Amadou Onana","p":"MCD","r":"S"},{"n":"Lamare Bogarde","p":"MCD / LD","r":"S"},{"n":"Leon Goretzka","p":"MCD / MC","r":"S"},{"n":"João Gomes","p":"MC","r":"S"},{"n":"Fletcher Boyd","p":"MCO","r":"S"},{"n":"Alejandro Garnacho","p":"EI","r":"S"},{"n":"Tammy Abraham","p":"DC","r":"S"},{"n":"Ibrahim Mbaye","p":"ED","r":"S"},{"n":"Brian Madjo","p":"DC","r":"S"},{"n":"Alysson","p":"ED","r":"S"},{"n":"George Hemmings","p":"EI","r":"S"},{"n":"Rory Wilson","p":"DC","r":"S"},{"n":"Mason Cotcher","p":"DC","r":"S"}]},"Bayern Múnich":{"formacion":"4-2-3-1","jugadores":[{"n":"Manuel Neuer","p":"POR","r":"T"},{"n":"Dayot Upamecano","p":"DFC","r":"T"},{"n":"Jonathan Tah","p":"DFC","r":"T"},{"n":"Alphonso Davies","p":"LI","r":"T"},{"n":"Konrad Laimer","p":"LD / MC","r":"T"},{"n":"Joshua Kimmich","p":"MCD / MC","r":"T"},{"n":"Jamal Musiala","p":"MCO","r":"T"},{"n":"Aleksandar Pavlović","p":"MCD / MC","r":"T"},{"n":"Harry Kane","p":"DC","r":"T"},{"n":"Luis Díaz","p":"EI","r":"T"},{"n":"Michael Olise","p":"ED / MCO","r":"T"},{"n":"Sven Ulreich","p":"POR","r":"S"},{"n":"Jannis Bärtl","p":"POR","r":"S"},{"n":"David Podar-Știube","p":"POR","r":"S"},{"n":"Jonas Urbig","p":"POR","r":"S"},{"n":"Leon Klanac","p":"POR","r":"S"},{"n":"Leonard Prescott","p":"POR","r":"S"},{"n":"Kim Min-jae","p":"DFC","r":"S"},{"n":"Nathaniel Brown","p":"LI / MI","r":"S"},{"n":"Hiroki Itō","p":"DFC / LI","r":"S"},{"n":"Sacha Boey","p":"LD","r":"S"},{"n":"Cassiano Kiala","p":"DFC","r":"S"},{"n":"Filip Pavić","p":"DFC","r":"S"},{"n":"Josip Stanišić","p":"LD / DFC","r":"S"},{"n":"Tarek Buchmann","p":"DFC","r":"S"},{"n":"Vincent Manuba","p":"LD / DFC","r":"S"},{"n":"Tom Bischof","p":"MC / MCD","r":"S"},{"n":"Ismael Saibari","p":"MC / MCO","r":"S"},{"n":"Erblin Osmani","p":"MC","r":"S"},{"n":"Bara Sapoko Ndiaye","p":"MC","r":"S"},{"n":"Lennart Karl","p":"MCO / ED","r":"S"},{"n":"David Santos Daiber","p":"MCD / MC","r":"S"},{"n":"Guido Della Rovere","p":"MCO / MC","r":"S"},{"n":"Serge Gnabry","p":"ED / EI / DC","r":"S"},{"n":"Bastian Assomo","p":"DC","r":"S"},{"n":"Noah Codjo-Evora","p":"DC","r":"S"},{"n":"Tim Binder","p":"ED","r":"S"},{"n":"Maycon Cardozo","p":"DC / EX","r":"S"}]},"Manchester City":{"formacion":"4-2-3-1","jugadores":[{"n":"Gerónimo Rulli","p":"POR","r":"T"},{"n":"Rúben Dias","p":"DFC","r":"T"},{"n":"Marc Guéhi","p":"DFC","r":"T"},{"n":"Matheus Nunes","p":"LD / MC","r":"T"},{"n":"Nico O'Reilly","p":"LI / MC / MCO","r":"T"},{"n":"Elliot Anderson","p":"MC / MCD","r":"T"},{"n":"Rayan Cherki","p":"MCO / ED","r":"T"},{"n":"Ayyoub Bouaddi","p":"MC / MCD","r":"T"},{"n":"Erling Haaland","p":"DC","r":"T"},{"n":"Jérémy Doku","p":"EI / ED","r":"T"},{"n":"Antoine Semenyo","p":"ED / EI","r":"T"},{"n":"Gianluigi Donnarumma","p":"POR","r":"S"},{"n":"Marcus Bettinelli","p":"POR","r":"S"},{"n":"Rayan Aït-Nouri","p":"LI","r":"S"},{"n":"Vitor Reis","p":"DFC / LD","r":"S"},{"n":"Joško Gvardiol","p":"DFC / LI","r":"S"},{"n":"Abdukodir Khusanov","p":"DFC / LD","r":"S"},{"n":"Kaden Braithwaite","p":"DFC","r":"S"},{"n":"Rico Lewis","p":"LD / MC","r":"S"},{"n":"Josh Wilson-Esbrand","p":"LI","r":"S"},{"n":"Mateo Kovačić","p":"MC / MCD","r":"S"},{"n":"Enzo Fernández","p":"MC / MCO / MCD","r":"S"},{"n":"Phil Foden","p":"MCO / EI / ED","r":"S"},{"n":"Iliman Ndiaye","p":"EI / ED","r":"S"},{"n":"Allan","p":"ED / EI","r":"S"},{"n":"Ryan McAidoo","p":"ED","r":"S"},{"n":"Floyd Samba","p":"MCO / DC","r":"S"}]},"Bayer Leverkusen":{"formacion":"3-4-2-1","jugadores":[{"n":"Mark Flekken","p":"POR","r":"T"},{"n":"Facundo Medina","p":"DFC / LI","r":"T"},{"n":"Miguel Gutiérrez","p":"LI / CAI","r":"T"},{"n":"Jarell Quansah","p":"DFC","r":"T"},{"n":"Edmond Tapsoba","p":"DFC","r":"T"},{"n":"Lucas Vázquez","p":"LD / ED","r":"T"},{"n":"Equi Fernández","p":"MCD / MC","r":"T"},{"n":"Malik Tillman","p":"MCO","r":"T"},{"n":"Aleix García","p":"MC / MCD","r":"T"},{"n":"Afonso Moreira","p":"EI / ED","r":"T"},{"n":"Patrik Schick","p":"DC","r":"T"},{"n":"Janis Blaswich","p":"POR","r":"S"},{"n":"Niklas Lomb","p":"POR","r":"S"},{"n":"Loïc Badé","p":"DFC","r":"S"},{"n":"Tim Oermann","p":"DFC / LD","r":"S"},{"n":"Guéla Doué","p":"LD","r":"S"},{"n":"Jonas Hofmann","p":"MCO / ED","r":"S"},{"n":"Robert Andrich","p":"MCD / MC","r":"S"},{"n":"Kennet Eichhorn","p":"MC","r":"S"},{"n":"Ibrahim Maza","p":"MCO / MP","r":"S"},{"n":"Montrell Culbreath","p":"MCO / DEL","r":"S"},{"n":"Martin Terrier","p":"EI / DC","r":"S"},{"n":"Moussa Diaby","p":"ED / EI","r":"S"},{"n":"Victor Boniface","p":"DC","r":"S"},{"n":"Nathan Tella","p":"ED / CAD","r":"S"},{"n":"Eliesse Ben Seghir","p":"EI / MCO","r":"S"},{"n":"Christian Kofane","p":"DC","r":"S"}]},"Real Betis":{"formacion":"4-2-3-1","jugadores":[{"n":"Álvaro Valles","p":"POR","r":"T"},{"n":"Héctor Bellerín","p":"LD","r":"T"},{"n":"Natan","p":"DFC","r":"T"},{"n":"Marc Bartra","p":"DFC","r":"T"},{"n":"Junior Firpo","p":"LI","r":"T"},{"n":"Nelson Deossa","p":"MC / MCD","r":"T"},{"n":"Marc Roca","p":"MCD / MC","r":"T"},{"n":"Isco","p":"MCO","r":"T"},{"n":"Cucho Hernández","p":"DC","r":"T"},{"n":"Abde Ezzalzouli","p":"EI","r":"T"},{"n":"Aitor Ruibal","p":"ED / LD","r":"T"},{"n":"Diego Conde","p":"POR","r":"S"},{"n":"Diego Llorente","p":"DFC","r":"S"},{"n":"Fran García","p":"LI","r":"S"},{"n":"Ángel Ortiz","p":"LD / MC","r":"S"},{"n":"Valentín Gómez","p":"DFC","r":"S"},{"n":"Facundo Bernal","p":"MCD / MC","r":"S"},{"n":"Pablo Fornals","p":"MC / MCO / ED","r":"S"},{"n":"Álvaro Fidalgo","p":"MC / MCO","r":"S"},{"n":"Rodrigo Riquelme","p":"EI / MCO","r":"S"},{"n":"Giovani Lo Celso","p":"MCO / MC","r":"S"},{"n":"Dani Ceballos","p":"MC","r":"S"},{"n":"Antony","p":"ED","r":"S"},{"n":"Iker Losada","p":"MCO / MP / DC","r":"S"},{"n":"Troy Parrott","p":"DC","r":"S"}]},"Tottenham":{"formacion":"4-2-3-1","jugadores":[{"n":"Antonín Kinský","p":"POR","r":"T"},{"n":"Andy Robertson","p":"LI","r":"T"},{"n":"Jan Paul van Hecke","p":"DFC","r":"T"},{"n":"Pedro Porro","p":"LD / CAD","r":"T"},{"n":"Micky van de Ven","p":"DFC / LI","r":"T"},{"n":"James Maddison","p":"MCO / ED","r":"T"},{"n":"Sandro Tonali","p":"MC / MCD","r":"T"},{"n":"Mateus Fernandes","p":"MC / MCD","r":"T"},{"n":"Mathys Tel","p":"EI / ED / DC","r":"T"},{"n":"Dominic Solanke","p":"DC","r":"T"},{"n":"Mohammed Kudus","p":"ED / MCO / DC","r":"T"},{"n":"Martin Dúbravka","p":"POR","r":"S"},{"n":"Brandon Austin","p":"POR","r":"S"},{"n":"Tosin Adarabioyo","p":"DFC","r":"S"},{"n":"Marcos Senesi","p":"DFC","r":"S"},{"n":"Destiny Udogie","p":"LI / CAI","r":"S"},{"n":"Ben Davies","p":"DFC / LI","r":"S"},{"n":"Xavi Simons","p":"MCO / EI","r":"S"},{"n":"Conor Gallagher","p":"MC / MCD / MCO","r":"S"},{"n":"Archie Gray","p":"MCD / LD / DFC / MC","r":"S"},{"n":"Lucas Bergvall","p":"MC / MCO","r":"S"},{"n":"Rodrigo Bentancur","p":"MCD / MC","r":"S"},{"n":"Richarlison","p":"DC / EI","r":"S"},{"n":"Sávio (Savinho)","p":"EI / ED","r":"S"},{"n":"Dejan Kulusevski","p":"MCO / ED / DC","r":"S"},{"n":"Omar Marmoush","p":"DC / EI","r":"S"},{"n":"Mykhaylo Mudryk","p":"EI","r":"S"},{"n":"Wilson Odobert","p":"EI / ED / MCO","r":"S"},{"n":"Luca Williams-Barnett","p":"EI / DC","r":"S"}]},"Inter de Milán":{"formacion":"3-5-2","jugadores":[{"n":"Josep Martínez","p":"POR","r":"T"},{"n":"John Stones","p":"DFC / MCD","r":"T"},{"n":"Manuel Akanji","p":"DFC","r":"T"},{"n":"Federico Dimarco","p":"CAI / MI / LI","r":"T"},{"n":"Alessandro Bastoni","p":"DFC","r":"T"},{"n":"Djed Spence","p":"CAD / LD / LI","r":"T"},{"n":"Hakan Çalhanoğlu","p":"MCD / MC","r":"T"},{"n":"Curtis Jones","p":"MC / MCO / MCD","r":"T"},{"n":"Nicolò Barella","p":"MC","r":"T"},{"n":"Marcus Thuram","p":"DC","r":"T"},{"n":"Lautaro Martínez","p":"DC","r":"T"},{"n":"Raffaele Di Gennaro","p":"POR","r":"S"},{"n":"Ivan Provedel","p":"POR","r":"S"},{"n":"Benjamin Pavard","p":"DFC / LD","r":"S"},{"n":"Carlos Augusto","p":"CAI / LI / DFC","r":"S"},{"n":"Yann Aurel Bisseck","p":"DFC / LD","r":"S"},{"n":"Leonardo Bovio","p":"DFC","r":"S"},{"n":"Aleksandar Stanković","p":"MCD / MC / DFC","r":"S"},{"n":"Piotr Zieliński","p":"MC / MCO / MCD","r":"S"},{"n":"Petar Sučić","p":"MC / MCD","r":"S"},{"n":"Luis Henrique","p":"ED / EI / CAD","r":"S"},{"n":"Andy Diouf","p":"MC / MD / CAD","r":"S"},{"n":"Henrikh Mkhitaryan","p":"MC / MCO","r":"S"},{"n":"Ange-Yoan Bonny","p":"DC","r":"S"},{"n":"Francesco Pio Esposito","p":"DC","r":"S"}]},"Manchester United":{"formacion":"4-2-3-1","jugadores":[{"n":"Senne Lammens","p":"POR","r":"T"},{"n":"Diogo Dalot","p":"LD / LI","r":"T"},{"n":"Harry Maguire","p":"DFC","r":"T"},{"n":"Lisandro Martínez","p":"DFC","r":"T"},{"n":"Leny Yoro","p":"DFC","r":"T"},{"n":"Luke Shaw","p":"LI","r":"T"},{"n":"Bruno Fernandes","p":"MCO / MC","r":"T"},{"n":"Youri Tielemans","p":"MC / MCD","r":"T"},{"n":"Kobbie Mainoo","p":"MC / MCD","r":"T"},{"n":"Matheus Cunha","p":"DC / MP / EI","r":"T"},{"n":"Bryan Mbeumo","p":"ED / DC","r":"T"},{"n":"Karl Darlow","p":"POR","r":"S"},{"n":"Noussair Mazraoui","p":"LD / LI","r":"S"},{"n":"Matthijs de Ligt","p":"DFC","r":"S"},{"n":"Patrick Dorgu","p":"LI / CAI / ED","r":"S"},{"n":"Ayden Heaven","p":"DFC","r":"S"},{"n":"Harry Amass","p":"LI","r":"S"},{"n":"Mason Mount","p":"MCO / MC","r":"S"},{"n":"Andrey Santos","p":"MC / MCD","r":"S"},{"n":"Carlos Baleba","p":"MCD / MC","r":"S"},{"n":"Tyler Fletcher","p":"MC","r":"S"},{"n":"Marcus Rashford","p":"EI / DC","r":"S"},{"n":"Joshua Zirkzee","p":"DC / MP","r":"S"},{"n":"Amad Diallo","p":"ED / MCO","r":"S"},{"n":"Benjamin Šeško","p":"DC","r":"S"},{"n":"Shea Lacey","p":"ED / MCO","r":"S"}]},"Arsenal":{"formacion":"4-2-3-1","jugadores":[{"n":"David Raya","p":"POR","r":"T"},{"n":"Ben White","p":"LD / DFC","r":"T"},{"n":"Gabriel Magalhães","p":"DFC","r":"T"},{"n":"Ezri Konsa","p":"DFC / LD","r":"T"},{"n":"Riccardo Calafiori","p":"LI / DFC / LD","r":"T"},{"n":"Martin Ødegaard","p":"MCO / MC","r":"T"},{"n":"Bruno Guimarães","p":"MC / MCD","r":"T"},{"n":"Declan Rice","p":"MCD / MC","r":"T"},{"n":"Bukayo Saka","p":"ED","r":"T"},{"n":"Christos Tzolis","p":"EI / ED","r":"T"},{"n":"Kai Havertz","p":"DC / MCO","r":"T"},{"n":"Kepa Arrizabalaga","p":"POR","r":"S"},{"n":"Illan Meslier","p":"POR","r":"S"},{"n":"William Saliba","p":"DFC","r":"S"},{"n":"Cristhian Mosquera","p":"DFC / LD","r":"S"},{"n":"Piero Hincapié","p":"DFC / LI","r":"S"},{"n":"Jurriën Timber","p":"LD / LI / DFC","r":"S"},{"n":"Myles Lewis-Skelly","p":"LI / MCD / MC","r":"S"},{"n":"Eberechi Eze","p":"MCO / EI","r":"S"},{"n":"Mikel Merino","p":"MC / MCO / DC","r":"S"},{"n":"Martín Zubimendi","p":"MCD / MC","r":"S"},{"n":"Viktor Gyökeres","p":"DC","r":"S"},{"n":"Noni Madueke","p":"ED / EI","r":"S"},{"n":"Max Dowman","p":"ED / MCO","r":"S"}]},"Real Madrid":{"formacion":"4-3-3","jugadores":[{"n":"Thibaut Courtois","p":"POR","r":"T"},{"n":"Dean Huijsen","p":"DFC","r":"T"},{"n":"Trent Alexander-Arnold","p":"LD","r":"T"},{"n":"Marc Cucurella","p":"LI","r":"T"},{"n":"Antonio Rüdiger","p":"DFC","r":"T"},{"n":"Jude Bellingham","p":"MCO / MC","r":"T"},{"n":"Federico Valverde","p":"MC / ED","r":"T"},{"n":"Aurélien Tchouaméni","p":"MCD / MC","r":"T"},{"n":"Arda Güler","p":"ED / MCO","r":"T"},{"n":"Vinícius Júnior","p":"EI","r":"T"},{"n":"Kylian Mbappé","p":"DC / EI","r":"T"},{"n":"Andriy Lunin","p":"POR","r":"S"},{"n":"Raúl Asencio","p":"DFC / LD","r":"S"},{"n":"Éder Militão","p":"DFC","r":"S"},{"n":"Ibrahima Konaté","p":"DFC","r":"S"},{"n":"Álvaro Carreras","p":"LI","r":"S"},{"n":"Ferland Mendy","p":"LI","r":"S"},{"n":"Denzel Dumfries","p":"LD","r":"S"},{"n":"Eduardo Camavinga","p":"MC / MCD / LI","r":"S"},{"n":"Bernardo Silva","p":"MC / MCO / ED","r":"S"},{"n":"Endrick","p":"DC","r":"S"},{"n":"Rodrygo","p":"ED / EI / DC","r":"S"},{"n":"Carlos Espí","p":"DC","r":"S"},{"n":"Brahim Díaz","p":"MCO / ED","r":"S"},{"n":"Yan Diomande","p":"EI / ED","r":"S"}]},"Napoli":{"formacion":"4-3-3","jugadores":[{"n":"Vanja Milinković-Savić","p":"POR","r":"T"},{"n":"Amir Rrahmani","p":"DFC","r":"T"},{"n":"Rafa Marín","p":"DFC","r":"T"},{"n":"Mathías Olivera","p":"LI","r":"T"},{"n":"Giovanni Di Lorenzo","p":"LD","r":"T"},{"n":"Scott McTominay","p":"MC / MCO","r":"T"},{"n":"Kevin De Bruyne","p":"MCO / MC","r":"T"},{"n":"Stanislav Lobotka","p":"MCD / MC","r":"T"},{"n":"Rasmus Højlund","p":"DC","r":"T"},{"n":"Matteo Politano","p":"ED","r":"T"},{"n":"Noa Lang","p":"EI","r":"T"},{"n":"Alex Meret","p":"POR","r":"S"},{"n":"Nikita Contini","p":"POR","r":"S"},{"n":"Costantino Favasuli","p":"LD / CAR","r":"S"},{"n":"Alessandro Buongiorno","p":"DFC","r":"S"},{"n":"Benoît Badiashile","p":"DFC","r":"S"},{"n":"Sam Beukema","p":"DFC","r":"S"},{"n":"Luca Marianucci","p":"DFC","r":"S"},{"n":"Leonardo Spinazzola","p":"LI / CAR","r":"S"},{"n":"Billy Gilmour","p":"MCD / MC","r":"S"},{"n":"Antonio Vergara","p":"MCO / MC","r":"S"},{"n":"André-Frank Zambo Anguissa","p":"MC / MCD","r":"S"},{"n":"David Neres","p":"ED / EI","r":"S"},{"n":"Lorenzo Lucca","p":"DC","r":"S"},{"n":"Giovane","p":"DC / ED","r":"S"},{"n":"Alisson Santos","p":"EI / ED","r":"S"}]},"Borussia Dortmund":{"formacion":"3-4-2-1","jugadores":[{"n":"Gregor Kobel","p":"POR","r":"T"},{"n":"Waldemar Anton","p":"DFC","r":"T"},{"n":"Nico Schlotterbeck","p":"DFC","r":"T"},{"n":"Joane Gadou","p":"DFC","r":"T"},{"n":"Daniel Svensson","p":"CAR / LI","r":"T"},{"n":"Julian Ryerson","p":"CAR / LD","r":"T"},{"n":"Jobe Bellingham","p":"MCO / MC","r":"T"},{"n":"Felix Nmecha","p":"MC / MCD","r":"T"},{"n":"Maximilian Beier","p":"MCO / DC","r":"T"},{"n":"Joey Veerman","p":"MC / MCD","r":"T"},{"n":"Serhou Guirassy","p":"DC","r":"T"},{"n":"Patrick Drewes","p":"POR","r":"S"},{"n":"Silas Ostrzinski","p":"POR","r":"S"},{"n":"Alexander Meyer","p":"POR","r":"S"},{"n":"Ramy Bensebaini","p":"DFC / LI","r":"S"},{"n":"Emre Can","p":"DFC / MCD","r":"S"},{"n":"Kauã Prates","p":"LI / CAR","r":"S"},{"n":"Filippo Mané","p":"DFC","r":"S"},{"n":"Jan-Luca Riedl","p":"DFC","r":"S"},{"n":"Luca Reggiani","p":"DFC","r":"S"},{"n":"Carney Chukwuemeka","p":"MC / MCO","r":"S"},{"n":"Ethan Nwaneri","p":"MCO / ED","r":"S"},{"n":"Konstantinos Karetsas","p":"MCO / ED","r":"S"},{"n":"Marcel Sabitzer","p":"MC","r":"S"},{"n":"Justin Lerma","p":"MCO / MC","r":"S"},{"n":"Enzo dos Santos","p":"MC","r":"S"},{"n":"Giannis Konstantelias","p":"MCO / EI","r":"S"},{"n":"Mussa Kaba","p":"MCD / MC","r":"S"},{"n":"Fábio Silva","p":"DC","r":"S"},{"n":"Samuele Inácio","p":"DC / MCO","r":"S"},{"n":"Mathis Albert","p":"ED / EI","r":"S"}]},"Barcelona":{"formacion":"4-2-3-1","jugadores":[{"n":"Joan Garcia","p":"POR","r":"T"},{"n":"Alejandro Balde","p":"LI","r":"T"},{"n":"Pau Cubarsí","p":"DFC","r":"T"},{"n":"Jules Koundé","p":"LD / DFC","r":"T"},{"n":"Eric García","p":"DFC / MCD","r":"T"},{"n":"Fermín López","p":"MCO / MC","r":"T"},{"n":"Pedri","p":"MC","r":"T"},{"n":"Rodri","p":"MCD / MC","r":"T"},{"n":"Gabriel Jesus","p":"DC","r":"T"},{"n":"Lamine Yamal","p":"ED","r":"T"},{"n":"Raphinha","p":"EI / MCO","r":"T"},{"n":"Wojciech Szczęsny","p":"POR","r":"S"},{"n":"Dominik Livaković","p":"POR","r":"S"},{"n":"João Cancelo","p":"LD / LI","r":"S"},{"n":"Xavi Espart","p":"LD / DFC","r":"S"},{"n":"Andreas Christensen","p":"DFC","r":"S"},{"n":"Gerard Martín","p":"LI / DFC","r":"S"},{"n":"Brian Fariñas","p":"MCD / MC","r":"S"},{"n":"Gavi","p":"MC","r":"S"},{"n":"Dani Olmo","p":"MCO / EI","r":"S"},{"n":"Frenkie de Jong","p":"MC / MCD","r":"S"},{"n":"Marc Bernal","p":"MCD","r":"S"},{"n":"Karim Adeyemi","p":"DC / EI / ED","r":"S"},{"n":"Anthony Gordon","p":"EI / DC","r":"S"},{"n":"Roony Bardghji","p":"ED","r":"S"}]},"PSG":{"formacion":"4-3-3","jugadores":[{"n":"Matvey Safonov","p":"POR","r":"T"},{"n":"Achraf Hakimi","p":"LD","r":"T"},{"n":"Marquinhos","p":"DFC","r":"T"},{"n":"Nuno Mendes","p":"LI","r":"T"},{"n":"Willian Pacho","p":"DFC","r":"T"},{"n":"Vitinha","p":"MC / MCD","r":"T"},{"n":"Warren Zaïre-Emery","p":"MC","r":"T"},{"n":"João Neves","p":"MC / MCD","r":"T"},{"n":"Khvicha Kvaratskhelia","p":"EI","r":"T"},{"n":"Ferran Torres","p":"DC / ED","r":"T"},{"n":"Ousmane Dembélé","p":"ED / DC","r":"T"},{"n":"Alessandro Longoni","p":"POR","r":"S"},{"n":"Lucas Chevalier","p":"POR","r":"S"},{"n":"Lucas Beraldo","p":"DFC","r":"S"},{"n":"Illia Zabarnyi","p":"DFC","r":"S"},{"n":"Lucas Digne","p":"LI","r":"S"},{"n":"Lucas Hernandez","p":"DFC / LI","r":"S"},{"n":"David Boly","p":"LD / DFC","r":"S"},{"n":"Fabián Ruiz","p":"MC","r":"S"},{"n":"Maghnes Akliouche","p":"MCO / ED","r":"S"},{"n":"Senny Mayulu","p":"MC / MCO","r":"S"},{"n":"Dro Fernández","p":"MC / MCO","r":"S"},{"n":"Désiré Doué","p":"EI / MCO / ED","r":"S"},{"n":"Mika Godts","p":"EI","r":"S"},{"n":"Quentin Ndjantou","p":"DC / ED","r":"S"}]}};
 
 // LLAVES OFICIALES LIGUILLA LIGA MX (PARTIDO ÚNICO - 8 MINUTOS)
 const LLAVES_OCTAVOS_MX = [
@@ -86,7 +64,7 @@ const BOMBO_MEDIOS = [
   { manager: "Joseph", equipo: "Real Betis" },
   { manager: "Hugo", equipo: "Galatasaray" },
   { manager: "Edgar", equipo: "Athletic Club" },
-  { manager: "Félix", equipo: "Por definir" }
+  { manager: "Félix", equipo: "Bayer Leverkusen" }
 ];
 
 // GENERADOR DETERMINÍSTICO DEL CALENDARIO CHAMPIONS (19 JORNADAS TODOS CONTRA TODOS)
@@ -158,6 +136,7 @@ const equiposCoinciden = (eq1, eq2) => {
   if ((n1.includes('napoles') || n1.includes('napoli')) && (n2.includes('napoles') || n2.includes('napoli'))) return true;
   if (n1.includes('inter') && n2.includes('inter')) return true;
   if ((n1.includes('athletic') || n1.includes('bilbao')) && (n2.includes('athletic') || n2.includes('bilbao'))) return true;
+  if (n1.includes('leverkusen') && n2.includes('leverkusen')) return true;
   if (n1.includes('bayern') && n2.includes('bayern')) return true;
   if ((n1 === 'madrid' || n1 === 'real madrid') && (n2 === 'madrid' || n2 === 'real madrid')) return true;
   return n1.includes(n2) || n2.includes(n1);
@@ -165,8 +144,15 @@ const equiposCoinciden = (eq1, eq2) => {
 
 const obtenerPlantilla = (equipoBuscado, torneo) => {
   if (!equipoBuscado) return ['Plantilla no registrada'];
-  const diccionario = torneo === 'champions' ? PLANTILLAS_CHAMPIONS : PLANTILLAS_LIGAMX;
-  for (const [nombreEquipo, jugadores] of Object.entries(diccionario)) {
+  if (torneo === 'champions') {
+    for (const [nombreEquipo, data] of Object.entries(PLANTILLAS_CHAMPIONS_DETALLE)) {
+      if (equiposCoinciden(nombreEquipo, equipoBuscado)) {
+        return data.jugadores.map(j => j.n);
+      }
+    }
+    return ['Plantilla no registrada'];
+  }
+  for (const [nombreEquipo, jugadores] of Object.entries(PLANTILLAS_LIGAMX)) {
     if (equiposCoinciden(nombreEquipo, equipoBuscado)) {
       return jugadores;
     }
@@ -231,7 +217,7 @@ export default function App() {
 
   const cambiarTorneo = (nuevoTorneo) => {
     setTorneo(nuevoTorneo);
-    if (vista === 'liguilla' || vista === 'calendario' || vista === 'tarjeta') {
+    if (vista === 'liguilla' || vista === 'calendario' || vista === 'plantillas' || vista === 'tarjeta') {
       setVista('tabla');
     }
   };
@@ -275,7 +261,10 @@ export default function App() {
               <button onClick={() => setVista('liguilla')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'liguilla' ? 'bg-blue-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🏅 Liguilla</button>
             )}
             {esCL && (
-              <button onClick={() => setVista('calendario')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'calendario' ? 'bg-indigo-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🗓️ Calendario</button>
+              <>
+                <button onClick={() => setVista('calendario')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'calendario' ? 'bg-indigo-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>🗓️ Calendario</button>
+                <button onClick={() => setVista('plantillas')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'plantillas' ? 'bg-indigo-600 shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>👥 Plantillas</button>
+              </>
             )}
             <button onClick={() => setVista('goleadores')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'goleadores' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>⚽ Goleadores</button>
             <button onClick={() => setVista('resultados')} className={`px-3 py-2.5 rounded-xl text-[11px] sm:text-sm font-semibold transition-all flex-grow ${vista === 'resultados' ? (esCL ? 'bg-indigo-600' : 'bg-blue-600') + ' shadow-md text-white' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}>📅 Resultados</button>
@@ -289,12 +278,166 @@ export default function App() {
         {vista === 'tabla' && <VistaTablas partidos={partidos} jugadores={jugadores} torneo={torneo} />}
         {vista === 'liguilla' && !esCL && <VistaLiguilla partidos={partidosMX} jugadores={jugadoresMX} />}
         {vista === 'calendario' && esCL && <VistaCalendarioChampions partidos={partidosCL} jugadores={jugadoresCL} jornadasLiberadas={jornadasLiberadas} />}
+        {vista === 'plantillas' && esCL && <VistaPlantillasChampions partidos={partidosCL} jugadores={jugadoresCL} />}
         {vista === 'goleadores' && <VistaGoleadores partidos={partidos} jugadores={jugadores} />}
         {vista === 'resultados' && <VistaResultados partidos={partidos} jugadores={jugadores} />}
         {vista === 'reportar' && <VistaReportar jugadores={jugadores} torneo={torneo} colPartidos={colPartidos} setVista={setVista} setResultadoReciente={setResultadoReciente} />}
         {vista === 'tarjeta' && <TarjetaResultado resultado={resultadoReciente} jugadores={jugadores} torneo={torneo} setVista={setVista} />}
         {vista === 'admin' && <VistaAdmin partidos={partidos} jugadores={jugadores} jugadoresMX={jugadoresMX} torneo={torneo} colPartidos={colPartidos} colJugadores={colJugadores} jornadasLiberadas={jornadasLiberadas} db={db} />}
       </main>
+    </div>
+  );
+}
+
+// NUEVA VISTA: PLANTILLAS CHAMPIONS (FORMACIÓN HABITUAL + POSICIÓN, NOMBRE, AMARILLAS Y GOLES)
+function VistaPlantillasChampions({ partidos, jugadores }) {
+  const equiposLista = Object.keys(PLANTILLAS_CHAMPIONS_DETALLE);
+  const [equipoSel, setEquipoSel] = useState(equiposLista[0]);
+
+  const dataEquipo = PLANTILLAS_CHAMPIONS_DETALLE[equipoSel];
+  const managerRegistrado = jugadores.find(j => equiposCoinciden(j.equipo, equipoSel))?.nombre;
+  const managerDefault = [...BOMBO_FUERTES, ...BOMBO_MEDIOS].find(b => equiposCoinciden(b.equipo, equipoSel))?.manager || '';
+  const manager = managerRegistrado || managerDefault;
+
+  // Calcular goles y tarjetas amarillas por jugador de este equipo desde los partidos de Champions
+  const stats = {};
+  let totalGolesEquipo = 0;
+  let totalAmarillasEquipo = 0;
+
+  partidos.forEach(p => {
+    if (p.incidencias && Array.isArray(p.incidencias)) {
+      p.incidencias.forEach(inc => {
+        if (!inc.jugador || !equiposCoinciden(inc.equipo, equipoSel)) return;
+        const key = normalizarNombre(inc.jugador);
+        if (!stats[key]) stats[key] = { goles: 0, amarillas: 0 };
+        if (inc.tipo === '⚽ Gol') {
+          const cant = inc.cantidad ? parseInt(inc.cantidad) : 1;
+          stats[key].goles += cant;
+          totalGolesEquipo += cant;
+        } else if (inc.tipo === '🟨 Tarjeta Amarilla') {
+          stats[key].amarillas += 1;
+          totalAmarillasEquipo += 1;
+        }
+      });
+    } else if (p.anotadores && Array.isArray(p.anotadores)) {
+      p.anotadores.forEach(a => {
+        const match = a.match(/(⚽|🟨) (.*?)(?: x(\d+))? \((.*?)\)/);
+        if (match && equiposCoinciden(match[4].trim(), equipoSel)) {
+          const key = normalizarNombre(match[2].trim());
+          if (!stats[key]) stats[key] = { goles: 0, amarillas: 0 };
+          if (match[1] === '⚽') {
+            const cant = match[3] ? parseInt(match[3]) : 1;
+            stats[key].goles += cant;
+            totalGolesEquipo += cant;
+          } else if (match[1] === '🟨') {
+            stats[key].amarillas += 1;
+            totalAmarillasEquipo += 1;
+          }
+        }
+      });
+    }
+  });
+
+  const titulares = dataEquipo.jugadores.filter(j => j.r === 'T');
+  const suplentes = dataEquipo.jugadores.filter(j => j.r !== 'T');
+
+  const renderFilas = (lista) => lista.map((jug, idx) => {
+    const st = stats[normalizarNombre(jug.n)] || { goles: 0, amarillas: 0 };
+    return (
+      <div key={idx} className="flex items-center py-2.5 px-3 sm:px-4 text-xs sm:text-sm hover:bg-indigo-50/30 transition-colors">
+        <div className="w-20 sm:w-24 flex-shrink-0">
+          <span className="inline-block bg-slate-100 text-slate-600 font-bold text-[10px] px-2 py-0.5 rounded-md truncate max-w-full">
+            {jug.p || '-'}
+          </span>
+        </div>
+        <div className="flex-1 font-bold text-slate-800 truncate pr-2">{jug.n}</div>
+        <div className="w-14 text-center">
+          {st.amarillas > 0 ? (
+            <span className="inline-flex items-center justify-center bg-amber-100 text-amber-800 font-black text-xs px-2 py-0.5 rounded-full">
+              🟨 {st.amarillas}
+            </span>
+          ) : (
+            <span className="text-slate-300 font-semibold">0</span>
+          )}
+        </div>
+        <div className="w-14 text-center">
+          {st.goles > 0 ? (
+            <span className="inline-flex items-center justify-center bg-indigo-100 text-indigo-700 font-black text-xs px-2 py-0.5 rounded-full">
+              ⚽ {st.goles}
+            </span>
+          ) : (
+            <span className="text-slate-300 font-semibold">0</span>
+          )}
+        </div>
+      </div>
+    );
+  });
+
+  return (
+    <div className="space-y-4">
+      <div className="bg-white rounded-2xl shadow-md border border-slate-100 p-4">
+        <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 text-center">
+          Seleccionar Equipo
+        </label>
+        <select
+          value={equipoSel}
+          onChange={e => setEquipoSel(e.target.value)}
+          className="w-full max-w-md mx-auto block p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+        >
+          {equiposLista.map(eq => {
+            const mgr = jugadores.find(j => equiposCoinciden(j.equipo, eq))?.nombre ||
+                        [...BOMBO_FUERTES, ...BOMBO_MEDIOS].find(b => equiposCoinciden(b.equipo, eq))?.manager || '';
+            return <option key={eq} value={eq}>{eq}{mgr ? ` (${mgr})` : ''}</option>;
+          })}
+        </select>
+      </div>
+
+      <div className="bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-900 text-white rounded-2xl shadow-lg p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-indigo-300">Plantilla Oficial 2026-27</div>
+            <h2 className="text-2xl font-black mt-0.5">{equipoSel}</h2>
+            {manager && <div className="text-xs text-slate-300 font-semibold mt-0.5">Mánager: {manager}</div>}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <div className="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-indigo-200 font-bold">Formación Habitual</div>
+              <div className="text-base font-black text-white">{dataEquipo.formacion}</div>
+            </div>
+            <div className="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-indigo-200 font-bold">⚽ Goles</div>
+              <div className="text-base font-black text-emerald-300">{totalGolesEquipo}</div>
+            </div>
+            <div className="bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-indigo-200 font-bold">🟨 Amarillas</div>
+              <div className="text-base font-black text-amber-300">{totalAmarillasEquipo}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+        <div className="flex text-[10px] sm:text-xs font-bold text-slate-500 bg-slate-50 py-3 px-3 sm:px-4 border-b border-slate-100">
+          <div className="w-20 sm:w-24">POSICIÓN</div>
+          <div className="flex-1">JUGADOR</div>
+          <div className="w-14 text-center">🟨 AMAR.</div>
+          <div className="w-14 text-center">⚽ GOLES</div>
+        </div>
+
+        <div className="bg-indigo-50/70 px-3 sm:px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-indigo-700 border-b border-indigo-100">
+          Titulares ({titulares.length})
+        </div>
+        <div className="divide-y divide-slate-100">
+          {renderFilas(titulares)}
+        </div>
+
+        <div className="bg-slate-100/80 px-3 sm:px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-slate-500 border-y border-slate-200">
+          Suplentes ({suplentes.length})
+        </div>
+        <div className="divide-y divide-slate-100">
+          {renderFilas(suplentes)}
+        </div>
+      </div>
     </div>
   );
 }
@@ -571,7 +714,6 @@ function VistaLiguilla({ partidos, jugadores }) {
   );
 }
 
-// CALENDARIO CHAMPIONS (SOLO MUESTRA JORNADAS LIBERADAS POR EL ADMIN, SIN PISTAS DE NIVELES)
 function VistaCalendarioChampions({ partidos, jugadores, jornadasLiberadas }) {
   const jornadasVisibles = CALENDARIO_CHAMPIONS.filter(j => jornadasLiberadas.includes(j.numero));
   const [jornadaSel, setJornadaSel] = useState(() => jornadasVisibles[jornadasVisibles.length - 1]?.numero || 1);
@@ -1056,7 +1198,7 @@ function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, col
   }
 
   const esCL = torneo === 'champions';
-  const equiposDisponibles = Object.keys(esCL ? PLANTILLAS_CHAMPIONS : PLANTILLAS_LIGAMX);
+  const equiposDisponibles = Object.keys(esCL ? PLANTILLAS_CHAMPIONS_DETALLE : PLANTILLAS_LIGAMX);
 
   const toggleJornada = async (num) => {
     const nuevas = jornadasLiberadas.includes(num)
@@ -1088,7 +1230,6 @@ function VistaAdmin({ partidos, jugadores, jugadoresMX, torneo, colPartidos, col
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      {/* PANEL DE CONTROL DE JORNADAS (SOLO CHAMPIONS) */}
       {esCL && (
         <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-indigo-100">
           <div className="flex items-center gap-3 mb-2">
